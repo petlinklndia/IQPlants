@@ -45,7 +45,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const canvas=document.querySelector('#world'), sceneRoot=document.querySelector('.scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe9eddf,8,18);
 const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.2,9.4);
 scene.add(new THREE.HemisphereLight(0xfff8e9,0x718267,2.0));
@@ -71,7 +71,7 @@ const eyeWhite=new THREE.MeshStandardMaterial({color:0xfff7e9,roughness:.35});
 const irisMat=new THREE.MeshStandardMaterial({color:0x6c512b,roughness:.24});
 const pupilMat=new THREE.MeshStandardMaterial({color:0x171c15,roughness:.15});
 const glintMat=new THREE.MeshBasicMaterial({color:0xffffff});
-const eyes=[];
+const eyes=[];\nconst tears=[];
 for(const x of [-.29,.29]){
  const eye=new THREE.Group();eye.position.set(x,.08,.08);face.add(eye);
  const white=new THREE.Mesh(new THREE.SphereGeometry(.18,24,20),eyeWhite);white.scale.set(.82,1.08,.42);eye.add(white);
