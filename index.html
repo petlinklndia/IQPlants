@@ -81,7 +81,7 @@ for(const x of [-.29,.29]){
  eyes.push({eye,white,iris,pupil});const tear=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),new THREE.MeshPhysicalMaterial({color:0x8bc9dc,roughness:.08,transparent:true,opacity:.9}));tear.scale.set(.65,1.25,.45);tear.position.set(x,.0,.2);face.add(tear);tears.push(tear);
 }
 const browMat=new THREE.MeshStandardMaterial({color:0x573b29,roughness:.8});
-for(const x of [-.29,.29]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.16,4,8),browMat);b.position.set(x,.34,.1);b.rotation.z=x<0?-.23:.23;face.add(b)}
+for(const x of [-.29,.29]){const browCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(x-.09,.32,.1),new THREE.Vector3(x,.37,.12),new THREE.Vector3(x+.09,.32,.1)]);const b=new THREE.Mesh(new THREE.TubeGeometry(browCurve,12,.018,6,false),browMat);face.add(b)}
 const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.12,-.18,.16),new THREE.Vector3(0,-.27,.19),new THREE.Vector3(.12,-.18,.16));
 const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,18,.018,8,false),new THREE.MeshStandardMaterial({color:0x583c2d,roughness:.8}));face.add(smile);
 const blushMat=new THREE.MeshBasicMaterial({color:0xe98f79,transparent:true,opacity:.28});
