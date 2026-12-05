@@ -10,18 +10,18 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
 :root{--ivory:#f4f0e7;--ink:#314333;--muted:#82907d;--green:#52704a;--terra:#b97650}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif}
-body{overscroll-behavior:none}.scene{position:relative;width:100%;height:100%;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#e2e9d8 0%,#edf0e5 33%,#f4f0e7 72%);touch-action:none}
+body{overscroll-behavior:none}.scene{position:relative;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#e2e9d8 0%,#edf0e5 33%,#f4f0e7 72%);touch-action:none}
 .scene:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff75,transparent 45%),radial-gradient(ellipse at 50% 100%,#c3d0b65c,transparent 45%);pointer-events:none}
 .brand{position:absolute;z-index:4;top:calc(20px + env(safe-area-inset-top));left:22px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#526a48}.brand span{display:block;font-size:9px;letter-spacing:.2em;font-weight:500;color:#87917e;margin-top:3px}
-.greeting{position:absolute;z-index:3;top:calc(83px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}.greeting h1{font:500 clamp(28px,6vw,42px) 'Playfair Display',serif;margin:0;color:#344a36;letter-spacing:-.03em}.greeting p{font-size:13px;color:#7c8976;margin:7px 0 0}
-#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-.hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.04em;color:#7c8976;pointer-events:none;transition:opacity .8s}
-.water{position:absolute;z-index:5;right:22px;bottom:calc(25px + env(safe-area-inset-bottom));width:68px;height:68px;border:1px solid #ffffffb0;border-radius:23px;background:linear-gradient(145deg,#fffdf5,#e9e6d8);box-shadow:0 9px 28px #41533b20;display:grid;place-items:center;touch-action:manipulation;transition:transform .2s,box-shadow .2s}
-.water:active{transform:scale(.92)}.water svg{width:42px;height:42px;filter:drop-shadow(0 3px 2px #7a654422)}.water small{position:absolute;bottom:-19px;font-size:10px;color:#72816c;white-space:nowrap}
-.mood{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(42px + env(safe-area-inset-bottom));font-size:11px;color:#82907d;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}.mood.show{opacity:1}
-.sound{position:absolute;right:22px;top:calc(20px + env(safe-area-inset-top));z-index:5;border:1px solid #ffffffa8;background:#ffffff65;color:#71816b;border-radius:50%;width:38px;height:38px;font-size:16px}
+.greeting{position:absolute;z-index:3;top:calc(70px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}.greeting h1{font:500 clamp(28px,6vw,42px) 'Playfair Display',serif;margin:0;color:#344a36;letter-spacing:-.03em}.greeting p{font-size:13px;color:#7c8976;margin:7px 0 0}
+#world{position:absolute;top:128px;bottom:142px;left:0;width:100%;height:calc(100% - 270px);display:block;touch-action:none;outline:none}
+.hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.04em;color:#7c8976;pointer-events:none;transition:opacity .8s}
+.water{position:absolute;z-index:5;right:18px;bottom:calc(27px + env(safe-area-inset-bottom));width:62px;height:62px;border:1px solid #ffffffb0;border-radius:23px;background:linear-gradient(145deg,#fffdf5,#e9e6d8);box-shadow:0 9px 28px #41533b20;display:grid;place-items:center;touch-action:manipulation;transition:transform .2s,box-shadow .2s}
+.water:active{transform:scale(.92)}.water svg{width:38px;height:38px;filter:drop-shadow(0 3px 2px #7a654422)}.water small{position:absolute;bottom:-19px;font-size:10px;color:#72816c;white-space:nowrap}
+.mood{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(48px + env(safe-area-inset-bottom));font-size:11px;color:#82907d;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}.mood.show{opacity:1}
+.sound{position:absolute;right:18px;top:calc(17px + env(safe-area-inset-top));z-index:5;border:1px solid #ffffffa8;background:#ffffff65;color:#71816b;border-radius:50%;width:38px;height:38px;font-size:16px}
 .toast{position:absolute;z-index:6;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);padding:9px 15px;border-radius:20px;background:#ffffffd9;color:#52684c;font-size:12px;box-shadow:0 8px 25px #344b3612;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:700px){.scene{max-width:100%;}.water{right:36px;bottom:34px}.hint{bottom:120px}.mood{bottom:52px}}
+@media(min-width:700px){.greeting{top:78px}.greeting h1{font-size:42px}#world{top:145px;bottom:150px;height:calc(100% - 295px)}.water{right:34px;bottom:30px;width:70px;height:70px}.hint{bottom:112px}.mood{bottom:54px}}\n@media(max-height:680px){.greeting{top:calc(54px + env(safe-area-inset-top))}.greeting h1{font-size:27px}.greeting p{margin-top:3px}#world{top:105px;bottom:125px;height:calc(100% - 230px)}.hint{bottom:calc(87px + env(safe-area-inset-bottom))}.water{width:56px;height:56px;bottom:calc(22px + env(safe-area-inset-bottom))}.water svg{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -146,8 +146,8 @@ canvas.addEventListener('pointercancel',()=>{down=null});
 function tapReaction(now){if(now-lastTap<650)tapCount++;else tapCount=1;lastTap=now;if(tapCount>=3){sadUntil=now+2600;happyUntil=0;showMood('Ouch… be gentle with me');playTone(220,.18);tapCount=0}else{showMood('Hi there!');happyUntil=now+800;playTone(520,.07)}}
 
 // responsive composition
-function resize(){const w=sceneRoot.clientWidth,h=sceneRoot.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<600?9.8:8.6;camera.position.y=w<600?2.15:2.0;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(sceneRoot);resize();
+function resize(){const rect=canvas.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,w<600?1.55:1.9,w<380?8.9:w<600?8.4:8.2);camera.lookAt(0,.42,0);camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(sceneRoot);new ResizeObserver(resize).observe(canvas);window.addEventListener('orientationchange',()=>setTimeout(resize,180));resize();
 const clock=new THREE.Clock();let blinkAt=performance.now()+2200,blink=0,wateringPulse=0;
 function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),now=performance.now();oliver.rotation.y+=(rotY-oliver.rotation.y)*.12;oliver.rotation.x+=(rotX-oliver.rotation.x)*.12;rotY+=velY;velY*=.94;
  // Plant life: tiny breathing motion and individually swaying leaves.
