@@ -17,12 +17,16 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 .plant-ground{transform-origin:center;animation:groundBreath 6s ease-in-out infinite}
 .stem{fill:none;stroke:#47764b;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
 .stem.fine{stroke-width:3.6}
-.leaf{transform-box:fill-box;transform-origin:50% 92%;will-change:transform;animation:leafSway var(--duration,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.leaf{transform-box:fill-box;transform-origin:50% 92%;will-change:transform;animation:leafSway var(--duration,5s) ease-in-out infinite;animation-delay:var(--delay,0s);pointer-events:all;cursor:pointer;transition:filter .25s ease}
 .leaf:nth-child(odd){--duration:5.8s}.leaf:nth-child(even){--duration:4.7s}
 .leaf .blade{stroke:#315f40;stroke-width:1.35;stroke-linejoin:round}
 .leaf .vein{fill:none;stroke:#b9d39a;stroke-width:1.5;stroke-linecap:round;opacity:.68}
 .leaf .vein2{fill:none;stroke:#b9d39a;stroke-width:.8;opacity:.4}
-.leaf.touched{animation:none!important}
+.leaf.touched{animation:none!important;filter:brightness(1.08) saturate(1.08)}
+.stems{transform-box:fill-box;transform-origin:50% 95%;animation:stemSway 8s ease-in-out infinite}
+@keyframes stemSway{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.55deg)}}
+.experience.gust .leaf{animation-duration:2.2s!important}
+.experience.gust .stems{animation-duration:2.8s!important}
 .leaf .shine{fill:#ffffff;opacity:0;transition:opacity .3s}
 .leaf.touched .shine{opacity:.2}
 .pot-group{transform-origin:50% 90%;animation:potBreath 7s ease-in-out infinite}
@@ -97,24 +101,84 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 </div>
 </main>
 <script>
-(()=>{
-const surface=document.getElementById('touchSurface');
-const svg=document.getElementById('plant');
-const leaves=[...svg.querySelectorAll('.leaf')];
-const effects=document.getElementById('effects');
-let lastPoint=null,holdTimer=null,held=false,lastTouch=0;
-const ns='http://www.w3.org/2000/svg';
-function localPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
-function closestLeaf(x,y){let best=null,dist=Infinity;for(const leaf of leaves){const b=leaf.getBBox();const cx=b.x+b.width/2,cy=b.y+b.height/2;const d=Math.hypot((cx-x)*.9,cy-y);if(d<dist){dist=d;best=leaf}}return best}
-function animateLeaf(leaf,x){if(!leaf)return;leaf.classList.add('touched');const box=leaf.getBBox();const center=box.x+box.width/2;const direction=x<center?1:-1;const amount=Math.max(8,Math.min(24,Math.abs(x-center)*.16))*direction;leaf.animate([{transform:'rotate(0deg)'},{transform:'rotate('+amount+'deg)'},{transform:'rotate('+(-amount*.34)+'deg)'},{transform:'rotate(0deg)'}],{duration:780,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>leaf.classList.remove('touched')}
-function ripple(x,y){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','9');c.setAttribute('class','ripple active');effects.appendChild(c);setTimeout(()=>c.remove(),900)}
-function pollen(x,y){for(let i=0;i<5;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x+(Math.random()-.5)*18);c.setAttribute('cy',y+(Math.random()-.5)*18);c.setAttribute('r',String(2+Math.random()*2));c.setAttribute('class','pollen fly');c.style.setProperty('--dx',(Math.random()-.5)*100+'px');c.style.setProperty('--dy',(-30-Math.random()*65)+'px');effects.appendChild(c);setTimeout(()=>c.remove(),1600)}}
-function react(e){const p=localPoint(e);const leaf=closestLeaf(p.x,p.y);animateLeaf(leaf,p.x);ripple(p.x,p.y);pollen(p.x,p.y);surface.animate([{transform:'scale(1)'},{transform:'scale(1.008)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'})}
-surface.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;lastTouch=Date.now();held=false;const p=localPoint(e);lastPoint=p;holdTimer=setTimeout(()=>{held=true;pollen(p.x,p.y);leaves.forEach((l,i)=>setTimeout(()=>animateLeaf(l,p.x+(i%2?12:-12)),i*55))},520);surface.setPointerCapture?.(e.pointerId)});
-surface.addEventListener('pointerup',e=>{clearTimeout(holdTimer);if(!held){react(e)}});
-surface.addEventListener('pointercancel',()=>clearTimeout(holdTimer));
-surface.addEventListener('pointermove',e=>{if(e.buttons===0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&lastPoint){const p=localPoint(e);if(Math.hypot(p.x-lastPoint.x,p.y-lastPoint.y)>32){animateLeaf(closestLeaf(p.x,p.y),p.x);lastPoint=p}}});
-surface.addEventListener('click',e=>{if(Date.now()-lastTouch<450)return;react(e)});
+(()=> {
+  const surface=document.getElementById('touchSurface');
+  const svg=document.getElementById('plant');
+  const scene=document.querySelector('.experience');
+  const leaves=[...svg.querySelectorAll('.leaf')];
+  const effects=document.getElementById('effects');
+  const ns='http://www.w3.org/2000/svg';
+  let pointer=null, holdTimer=null, longPressed=false, lastReact=0, windTimer=null;
+  const pointAt=(e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  const centerOf=(el)=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2}};
+  function nearestLeaf(x,y){
+    let best=leaves[0],score=Infinity;
+    for(const leaf of leaves){const b=leaf.getBBox();const dx=Math.max(b.x-x,0,x-(b.x+b.width));const dy=Math.max(b.y-y,0,y-(b.y+b.height));const outside=Math.hypot(dx,dy);const c=centerOf(leaf);const d=outside===0?Math.hypot((c.x-x)*.32,(c.y-y)*.32):outside+Math.hypot(c.x-x,c.y-y)*.025;if(d<score){score=d;best=leaf}}
+    return best;
+  }
+  function bend(leaf,x,y,force=1){
+    if(!leaf)return;
+    const c=centerOf(leaf),b=leaf.getBBox();
+    const side=x<c.x?1:-1;
+    const distance=Math.min(1,Math.max(.25,Math.hypot(x-c.x,y-c.y)/Math.max(b.width,b.height)));
+    const angle=side*(13+distance*17)*force;
+    leaf.classList.add('touched');
+    leaf.getAnimations().forEach(a=>a.cancel());
+    const anim=leaf.animate([
+      {transform:'rotate(0deg) scale(1,1)'},
+      {transform:`rotate(${angle}deg) scale(1.035,.97)`,offset:.22},
+      {transform:`rotate(${-angle*.38}deg) scale(.99,1.015)`,offset:.58},
+      {transform:'rotate(0deg) scale(1,1)'}
+    ],{duration:920,easing:'cubic-bezier(.18,.72,.25,1)'});
+    anim.onfinish=()=>leaf.classList.remove('touched');
+  }
+  function ripple(x,y){
+    const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','8');c.setAttribute('class','ripple active');effects.appendChild(c);setTimeout(()=>c.remove(),900);
+  }
+  function pollen(x,y,count=7){
+    for(let i=0;i<count;i++){
+      const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x+(Math.random()-.5)*20);c.setAttribute('cy',y+(Math.random()-.5)*18);c.setAttribute('r',String(1.5+Math.random()*2.3));c.setAttribute('class','pollen fly');c.style.setProperty('--dx',(Math.random()-.5)*125+'px');c.style.setProperty('--dy',(-24-Math.random()*85)+'px');effects.appendChild(c);setTimeout(()=>c.remove(),1650);
+    }
+  }
+  function gust(){
+    scene.classList.add('gust');clearTimeout(windTimer);windTimer=setTimeout(()=>scene.classList.remove('gust'),1900);
+  }
+  function respond(e){
+    const p=pointAt(e),leaf=nearestLeaf(p.x,p.y);
+    bend(leaf,p.x,p.y);ripple(p.x,p.y);pollen(p.x,p.y,6);gust();
+    surface.animate([{transform:'scale(1)'},{transform:'scale(1.009)'},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
+    lastReact=Date.now();
+  }
+  surface.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};longPressed=false;
+    try{surface.setPointerCapture(e.pointerId)}catch(_){}
+    holdTimer=setTimeout(()=>{
+      if(!pointer||pointer.moved)return;
+      longPressed=true;const p=pointAt(e);gust();pollen(p.x,p.y,16);
+      leaves.forEach((leaf,i)=>setTimeout(()=>{const c=centerOf(leaf);bend(leaf,c.x+(i%2?15:-15),c.y,1.12)},i*58));
+    },480);
+  });
+  surface.addEventListener('pointermove',e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    const moved=Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y);
+    if(moved>9){pointer.moved=true;clearTimeout(holdTimer)}
+    if(pointer.moved){
+      const p=pointAt(e),leaf=nearestLeaf(p.x,p.y);
+      bend(leaf,p.x,p.y,.72);pointer.x=e.clientX;pointer.y=e.clientY;
+    }
+  });
+  surface.addEventListener('pointerup',e=>{
+    clearTimeout(holdTimer);
+    if(pointer&&pointer.id===e.pointerId&&!pointer.moved&&!longPressed)respond(e);
+    pointer=null;
+  });
+  surface.addEventListener('pointercancel',()=>{clearTimeout(holdTimer);pointer=null});
+  surface.addEventListener('click',e=>{if(Date.now()-lastReact>500)respond(e)});
+  // A gentle breeze passes through the plant occasionally, rather than looping mechanically.
+  const breeze=()=>{if(document.hidden)return;gust();};
+  setInterval(breeze,11500);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){scene.classList.remove('gust');clearTimeout(holdTimer)}});
 })();
 </script>
 </body></html>
