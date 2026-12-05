@@ -7,16 +7,13 @@ A mobile-first NFC companion experience for IQ Plants smart plant gifts.
 The current frontend is a fresh, plant-first Oliver prototype with:
 
 - A warm ivory and botanical-sage visual system.
-- A Golden Pothos scene with subtle expressions on the terracotta pot.
-- Individual touch-responsive leaves and restrained motion.
-- Contextual quick actions instead of a permanent dashboard.
-- Species-specific starter care guidance for Golden Pothos.
-- Soil-check and watering-log interactions.
-- Five owner-confirmed visual growth stages.
-- A local growth-memory journal with photo compression.
-- Contextual, curated conversations with Oliver.
-- Optional sound, off by default.
-- Local browser persistence for preview purposes.
+- A full-screen, mobile-first Three.js Golden Pothos scene.
+- A procedurally modelled terracotta pot, soil, expressive face and individual leaf meshes.
+- Touch gestures for leaf reactions and drag-to-rotate exploration.
+- A small watering-can control with animated droplets and a happy reaction.
+- Gentle idle motion, blinking and optional sound (off by default).
+
+This is an early interactive 3D prototype. The model is procedural, not yet a professionally sculpted Pixar-quality asset. The current build does not yet provide persistent owner profiles, growth tracking or production NFC token handling.
 
 ## Preview
 
@@ -29,7 +26,7 @@ This is a frontend prototype, not yet a production NFC companion service.
 - Growth records, settings and photos are stored locally in the current browser only.
 - There is no Supabase connection, owner authentication, private cloud photo storage or cross-device sync yet.
 - Unique NFC token resolution, ownership claims, gift-order integration and administrator tooling are not yet implemented.
-- The current botanical artwork is an SVG prototype. It is not the final photorealistic 3D plant asset.
+- The current botanical artwork is a procedural Three.js model. It is not the final professionally sculpted and rigged 3D character.
 - Curated Oliver responses are used; there is no AI service connected.
 - Do not use the current public preview to store sensitive personal information.
 
@@ -44,7 +41,7 @@ This is a frontend prototype, not yet a production NFC companion service.
 
 ## Development principles
 
-1. The plant remains the primary interface.
+1. The mobile screen is the primary experience; the plant remains the interface.
 2. The pot stays fixed while the plant canopy and vines grow.
 3. Care guidance is species-specific and never waters by schedule alone.
 4. Public visitors cannot access private owner memories or contact details.
