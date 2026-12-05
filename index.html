@@ -1,81 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f2e9"><title>Oliver · IQ Plants</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f2f1e8"><title>Oliver · IQ Plants</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
-:root{--paper:#f3f2e9;--green:#315b42;--deep:#1f392b;--sage:#dce8d9;--muted:#879188;--gold:#c9a66b;--white:#fffef9}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--deep);font-family:'DM Sans',sans-serif}body{min-height:100svh;overflow:hidden}.app{height:100svh;min-height:580px;max-width:720px;margin:auto;position:relative;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#e5ecdc 0%,#f0f0e6 45%,var(--paper) 78%)}.top{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 25px;z-index:2}.logo{font-size:13px;font-weight:700;letter-spacing:.13em}.logo small{display:block;margin-top:4px;font-size:9px;font-weight:500;letter-spacing:.18em;color:#889287}.status{font-size:10px;letter-spacing:.12em;color:#829084}.scene{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}.halo{position:absolute;width:min(78vw,430px);aspect-ratio:1;border:1px solid #ffffffa6;border-radius:50%;box-shadow:0 0 0 28px #ffffff20,0 0 0 60px #ffffff12}.ground{position:absolute;bottom:7%;width:70%;height:30px;background:radial-gradient(ellipse,#b8c8ae66,transparent 70%);filter:blur(8px)}.character{position:relative;width:min(88vw,420px);height:min(68vh,520px);max-height:540px;z-index:1;cursor:pointer;outline:none;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 18px 20px #3b55331a);-webkit-tap-highlight-color:transparent}.character svg{width:100%;height:100%;overflow:visible}.leaf{transform-box:fill-box;transform-origin:50% 90%;animation:sway 4.5s ease-in-out infinite}.leaf:nth-of-type(2n){animation-delay:-1.8s;animation-duration:5.2s}.leaf:nth-of-type(3n){animation-delay:-.8s;animation-duration:3.9s}.eyes{transform-origin:center;animation:blink 5s infinite}.mouth{transform-origin:center;transition:all .08s}.character.talking .mouth{animation:talk .18s infinite alternate}.character:active{transform:scale(.985)}.tap-hint{position:absolute;bottom:12%;left:0;right:0;text-align:center;font-size:11px;color:#829083;letter-spacing:.04em;z-index:2;pointer-events:none;transition:opacity .5s}.bubble{position:absolute;z-index:3;top:7%;left:50%;transform:translateX(-50%) translateY(8px);width:max-content;max-width:min(84%,370px);padding:14px 18px;border-radius:20px 20px 20px 5px;background:#fffef0eF;box-shadow:0 8px 28px #30432c12;color:#35543d;font:500 16px/1.45 Fraunces,serif;text-align:center;opacity:0;pointer-events:none;transition:.35s ease}.bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}.bubble:after{content:"";position:absolute;bottom:-7px;left:24px;width:14px;height:14px;background:#fffef0;transform:rotate(45deg);border-radius:2px}.bottom{flex:none;padding:12px 24px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:13px;z-index:4}.action{width:52px;height:52px;border:1px solid #dfe5d9;background:#ffffffa8;backdrop-filter:blur(12px);border-radius:50%;display:grid;place-items:center;color:#45644b;transition:.2s;box-shadow:0 4px 18px #35492c0b}.action:active{transform:scale(.92);background:#e0eadc}.action.primary{background:var(--green);color:white;border-color:var(--green);width:58px;height:58px;margin-top:-6px}.action svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.caption{position:absolute;bottom:calc(88px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:10px;color:#a0a89c;letter-spacing:.12em;pointer-events:none}.sheet-backdrop{position:absolute;inset:0;background:#1c3024a1;z-index:8;opacity:0;pointer-events:none;transition:.3s}.sheet-backdrop.open{opacity:1;pointer-events:auto}.sheet{position:absolute;z-index:9;bottom:0;left:0;right:0;max-width:720px;margin:auto;background:var(--white);border-radius:26px 26px 0 0;padding:12px 23px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);max-height:76%;overflow:auto}.sheet.open{transform:translateY(0)}.handle{width:38px;height:4px;background:#dce1d8;border-radius:5px;margin:0 auto 20px}.sheet h2{font:600 27px Fraunces,serif;margin:0 0 7px}.sheet p{font-size:13px;line-height:1.65;color:#78847a;margin:0 0 18px}.close{position:absolute;right:19px;top:18px;border:0;background:#f0f2eb;width:32px;height:32px;border-radius:50%;font-size:18px;color:#647365}.prompt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid #dfe6db;border-radius:30px;background:#f8f8f1;padding:9px 13px;color:#49664e;font-size:11px}.chatline{display:flex;gap:8px}.chatline input,.textinput{min-width:0;flex:1;border:1px solid #e0e5db;border-radius:13px;padding:13px;background:#fbfbf6;outline:none;font:13px 'DM Sans'}.send{border:0;background:var(--green);color:white;border-radius:13px;padding:0 16px;font-size:12px}.reply{padding:12px 14px;background:#eff4ec;border-radius:14px;margin:10px 0;color:#405b45;font-size:13px;line-height:1.6}.careitem{padding:15px 0;border-bottom:1px solid #edf0e8;display:flex;gap:14px}.careitem:last-child{border:0}.careicon{font-size:21px}.careitem b{display:block;font-size:13px;margin-bottom:4px}.careitem span{font-size:12px;line-height:1.5;color:#7b877d}.fieldlabel{display:block;font-size:11px;font-weight:700;color:#617363;margin:13px 0 5px}.save{width:100%;border:0;border-radius:13px;background:var(--green);color:white;padding:14px;margin-top:12px;font-weight:600}.memory{padding:13px 0;border-bottom:1px solid #edf0e8;font-size:12px;line-height:1.55}.memory small{display:block;color:#929c91;margin-bottom:5px}.toast{position:absolute;z-index:12;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,10px);background:#294832;color:white;border-radius:30px;padding:11px 16px;font-size:11px;opacity:0;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:3deg}}@keyframes blink{0%,45%,49%,100%{scale:1 1}47%{scale:1 .08}}@keyframes talk{from{scale:1 .45}to{scale:1 1.3}}
-@media(min-width:600px){.character{height:500px}.tap-hint{bottom:8%}}@media(max-height:680px){.character{height:58vh}.bubble{top:3%}.tap-hint{bottom:7%}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+:root{--bg:#f2f1e8;--green:#315f40}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{overscroll-behavior:none;touch-action:pan-x pan-y}
+.experience{position:relative;width:100%;height:100%;height:100svh;min-height:480px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#e5eadb 0%,#eef0e5 43%,#f2f1e8 76%);isolation:isolate}
+.ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#c9d5bd38,transparent 43%)}
+.plant-wrap{position:relative;width:min(100vw,680px);height:min(94svh,900px);display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
+.plant-wrap:active{cursor:grabbing}
+.plant{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 24px #435b3820);overflow:visible}
+.plant-ground{transform-origin:center;animation:groundBreath 6s ease-in-out infinite}
+.stem{fill:none;stroke:#47764b;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.stem.fine{stroke-width:3.6}
+.leaf{transform-box:fill-box;transform-origin:50% 92%;will-change:transform;animation:leafSway var(--duration,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.leaf:nth-child(odd){--duration:5.8s}.leaf:nth-child(even){--duration:4.7s}
+.leaf .blade{stroke:#315f40;stroke-width:1.35;stroke-linejoin:round}
+.leaf .vein{fill:none;stroke:#b9d39a;stroke-width:1.5;stroke-linecap:round;opacity:.68}
+.leaf .vein2{fill:none;stroke:#b9d39a;stroke-width:.8;opacity:.4}
+.leaf.touched{animation:none!important}
+.leaf .shine{fill:#ffffff;opacity:0;transition:opacity .3s}
+.leaf.touched .shine{opacity:.2}
+.pot-group{transform-origin:50% 90%;animation:potBreath 7s ease-in-out infinite}
+.soil{fill:#574c36}.pot{stroke:#a87855;stroke-width:1.2}
+.pot-glint{fill:none;stroke:#f4d8b8;stroke-width:2;opacity:.45;stroke-linecap:round}
+.ripple{fill:none;stroke:#a8c398;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.ripple.active{animation:ripple .8s ease-out forwards}
+.pollen{fill:#d5bd82;opacity:0;pointer-events:none}
+.pollen.fly{animation:pollenFloat 1.5s ease-out forwards}
+.bud{transform-box:fill-box;transform-origin:50% 100%;animation:budGrow 8s ease-in-out infinite}
+@keyframes leafSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.4deg)}}
+@keyframes groundBreath{0%,100%{transform:scaleX(1);opacity:.75}50%{transform:scaleX(1.04);opacity:1}}
+@keyframes potBreath{0%,100%{transform:rotate(-.25deg)}50%{transform:rotate(.25deg)}}
+@keyframes ripple{0%{opacity:.55;transform:scale(.25)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes pollenFloat{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.65}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+@keyframes budGrow{0%,80%,100%{transform:scale(.94) rotate(-2deg)}90%{transform:scale(1.08) rotate(3deg)}}
+@media(min-width:700px){.plant-wrap{height:min(96svh,940px);width:min(70vw,650px)}}
+@media(max-height:620px){.plant-wrap{height:98svh;width:auto;max-width:100vw}}
+@media(prefers-reduced-motion:reduce){.leaf,.pot-group,.plant-ground,.bud{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div class="logo">IQ PLANTS<small>SMART PLANTS. PERSONAL CONNECTIONS.</small></div><div class="status">● YOUR COMPANION</div></header>
-<div class="scene">
-<div class="halo"></div><div class="ground"></div>
-<div class="bubble" id="bubble" aria-live="polite">Hey, I'm Oliver. It's lovely to meet you.</div>
-<div class="character" id="character" role="button" tabindex="0" aria-label="Tap Oliver to talk">
-<svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<main class="experience" aria-label="Oliver, your IQ Plants companion">
+<div class="ambient"></div>
+<div class="plant-wrap" id="touchSurface">
+<svg class="plant" id="plant" viewBox="0 0 520 760" role="img" aria-label="A lush, living Golden Pothos plant in a warm terracotta pot" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="pot" x1="0" x2="1"><stop stop-color="#b57e58"/><stop offset=".48" stop-color="#dfb58b"/><stop offset="1" stop-color="#a96f4d"/></linearGradient>
-<linearGradient id="leafA" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#28563b"/><stop offset=".58" stop-color="#5e9861"/><stop offset="1" stop-color="#9bbd79"/></linearGradient>
-<linearGradient id="leafB" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#376b45"/><stop offset="1" stop-color="#a1c77d"/></linearGradient>
+<linearGradient id="leafDeep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#204d35"/><stop offset=".46" stop-color="#3e7849"/><stop offset="1" stop-color="#8eb96d"/></linearGradient>
+<linearGradient id="leafLight" x1="0" y1="1" x2=".9" y2=".1"><stop stop-color="#316844"/><stop offset=".55" stop-color="#639653"/><stop offset="1" stop-color="#b2cb7e"/></linearGradient>
+<linearGradient id="leafLime" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a7047"/><stop offset="1" stop-color="#a5c878"/></linearGradient>
+<linearGradient id="terra" x1="0" x2="1"><stop stop-color="#a86f4d"/><stop offset=".28" stop-color="#d7a47a"/><stop offset=".68" stop-color="#c18b64"/><stop offset="1" stop-color="#956044"/></linearGradient>
+<linearGradient id="soilGrad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#66553a"/><stop offset="1" stop-color="#3c3929"/></linearGradient>
+<radialGradient id="haloGrad"><stop stop-color="#fffef0" stop-opacity=".72"/><stop offset="1" stop-color="#fffef0" stop-opacity="0"/></radialGradient>
 </defs>
-<!-- trailing stems -->
-<g fill="none" stroke="#477d50" stroke-width="5" stroke-linecap="round">
-<path d="M177 344 C120 300 100 245 76 183 C63 149 45 137 30 125"/><path d="M182 343 C232 294 250 236 280 187 C299 156 320 148 334 139"/><path d="M178 338 C144 278 148 211 145 150 C142 115 154 91 174 68"/><path d="M184 341 C213 282 209 222 213 165 C215 125 204 96 193 79"/>
+<ellipse cx="260" cy="660" rx="165" ry="30" fill="#8fa184" opacity=".13" class="plant-ground"/>
+<ellipse cx="260" cy="345" rx="225" ry="245" fill="url(#haloGrad)" opacity=".6"/>
+<!-- Main stems behind foliage -->
+<g class="stems">
+<path class="stem" d="M259 572 C220 500 188 438 139 363 C105 312 76 277 48 239"/>
+<path class="stem" d="M260 572 C303 495 333 425 384 350 C419 300 450 266 475 220"/>
+<path class="stem" d="M260 574 C247 477 250 394 234 302 C224 245 211 198 192 150"/>
+<path class="stem" d="M260 574 C276 474 286 392 294 305 C300 242 300 195 284 137"/>
+<path class="stem fine" d="M254 553 C194 510 151 467 111 416"/>
+<path class="stem fine" d="M266 548 C326 502 374 454 412 404"/>
+<path class="stem fine" d="M257 535 C223 468 209 402 194 344"/>
 </g>
-<!-- leaves -->
-<g fill="url(#leafA)" stroke="#376b45" stroke-width="1.3">
-<path class="leaf" d="M80 218 C24 222 12 164 31 127 C73 132 112 170 80 218Z"/><path class="leaf" d="M112 272 C56 282 31 235 42 199 C85 195 122 227 112 272Z"/>
-<path class="leaf" d="M271 219 C325 220 343 169 333 139 C289 137 251 177 271 219Z"/><path class="leaf" d="M245 276 C299 282 326 242 316 204 C276 198 239 235 245 276Z"/>
-<path class="leaf" d="M143 179 C98 160 102 108 127 79 C164 95 181 145 143 179Z"/><path class="leaf" d="M216 179 C259 157 254 108 231 78 C194 96 179 145 216 179Z"/>
-<path class="leaf" d="M178 132 C139 99 158 48 184 29 C215 60 214 108 178 132Z"/>
+<!-- Leaves: each one can be touched independently -->
+<g class="leaf" data-leaf="1" style="--delay:-1s"><path class="blade" fill="url(#leafLight)" d="M139 365 C72 372 25 326 33 259 C39 214 72 185 101 177 C154 214 181 299 139 365Z"/><path class="vein" d="M101 178 Q110 277 139 365"/><path class="vein2" d="M100 250 Q69 241 51 229 M112 280 Q145 267 160 248 M125 322 Q93 310 70 289"/><path class="shine" d="M101 195 Q147 247 137 330 Q119 285 101 195Z"/></g>
+<g class="leaf" data-leaf="2" style="--delay:-2.4s"><path class="blade" fill="url(#leafDeep)" d="M381 354 C445 363 492 324 486 260 C482 215 451 181 421 169 C367 209 339 292 381 354Z"/><path class="vein" d="M421 170 Q411 267 381 354"/><path class="vein2" d="M420 238 Q452 225 470 211 M407 280 Q376 266 361 247 M394 319 Q427 302 450 281"/><path class="shine" d="M420 190 Q374 246 383 323 Q404 279 420 190Z"/></g>
+<g class="leaf" data-leaf="3" style="--delay:-.6s"><path class="blade" fill="url(#leafLime)" d="M231 303 C172 291 147 235 170 179 C187 137 222 116 252 112 C291 166 293 251 231 303Z"/><path class="vein" d="M252 113 Q232 217 231 303"/><path class="vein2" d="M235 180 Q205 166 187 150 M231 220 Q264 204 280 183 M230 261 Q199 247 178 225"/><path class="shine" d="M250 130 Q277 197 239 277 Q247 203 250 130Z"/></g>
+<g class="leaf" data-leaf="4" style="--delay:-3s"><path class="blade" fill="url(#leafLight)" d="M295 307 C355 293 379 235 356 180 C338 138 304 117 274 113 C235 168 233 254 295 307Z"/><path class="vein" d="M274 114 Q294 218 295 307"/><path class="vein2" d="M289 181 Q320 165 340 149 M295 223 Q262 206 246 186 M296 264 Q329 247 349 225"/><path class="shine" d="M276 130 Q247 198 286 279 Q279 203 276 130Z"/></g>
+<g class="leaf" data-leaf="5" style="--delay:-1.7s"><path class="blade" fill="url(#leafDeep)" d="M194 438 C128 442 87 402 94 349 C101 304 132 278 162 270 C211 315 235 390 194 438Z"/><path class="vein" d="M162 271 Q169 366 194 438"/><path class="vein2" d="M164 328 Q133 313 116 295 M176 365 Q207 347 220 329 M185 405 Q151 392 128 372"/><path class="shine" d="M163 286 Q207 342 191 416 Q177 356 163 286Z"/></g>
+<g class="leaf" data-leaf="6" style="--delay:-2.7s"><path class="blade" fill="url(#leafLime)" d="M328 438 C394 441 434 400 427 348 C421 303 390 278 360 270 C311 315 287 390 328 438Z"/><path class="vein" d="M360 271 Q353 366 328 438"/><path class="vein2" d="M358 328 Q389 312 405 294 M346 366 Q315 348 302 329 M337 405 Q372 391 393 371"/><path class="shine" d="M359 286 Q313 342 331 416 Q345 356 359 286Z"/></g>
+<g class="leaf" data-leaf="7" style="--delay:-.9s"><path class="blade" fill="url(#leafLight)" d="M111 472 C56 469 24 433 35 387 C45 350 74 330 101 326 C140 367 151 432 111 472Z"/><path class="vein" d="M101 327 Q98 406 111 472"/><path class="vein2" d="M98 375 Q69 362 54 348 M103 410 Q130 397 140 382"/></g>
+<g class="leaf" data-leaf="8" style="--delay:-2.1s"><path class="blade" fill="url(#leafDeep)" d="M409 475 C464 468 496 431 484 385 C475 349 446 329 419 326 C380 367 369 433 409 475Z"/><path class="vein" d="M419 327 Q422 406 409 475"/><path class="vein2" d="M422 375 Q451 361 466 347 M417 410 Q390 397 380 382"/></g>
+<g class="leaf" data-leaf="9" style="--delay:-3.5s"><path class="blade" fill="url(#leafLime)" d="M192 520 C137 511 113 470 130 427 C145 391 176 375 203 377 C235 423 238 488 192 520Z"/><path class="vein" d="M203 378 Q185 455 192 520"/><path class="vein2" d="M195 426 Q166 410 150 397 M193 466 Q220 451 231 435"/></g>
+<g class="leaf" data-leaf="10" style="--delay:-1.2s"><path class="blade" fill="url(#leafLight)" d="M328 520 C383 510 407 469 390 426 C375 390 344 375 317 377 C285 423 282 488 328 520Z"/><path class="vein" d="M317 378 Q335 455 328 520"/><path class="vein2" d="M325 426 Q354 410 370 397 M327 466 Q300 451 289 435"/></g>
+<!-- Small fresh unfurling leaf -->
+<g class="bud"><path d="M260 265 C225 235 236 197 260 180 C285 200 295 237 260 265Z" fill="url(#leafLime)" stroke="#3e7147" stroke-width="1.3"/><path d="M260 181 Q260 222 260 265" fill="none" stroke="#c3dba1" stroke-width="1.3"/></g>
+<!-- Pot and soil -->
+<g class="pot-group">
+<path d="M156 558 L364 558 L340 704 Q260 731 180 704Z" fill="url(#terra)" class="pot"/>
+<ellipse cx="260" cy="559" rx="106" ry="20" fill="#a26c4d"/>
+<ellipse cx="260" cy="554" rx="99" ry="15" fill="url(#soilGrad)"/>
+<path d="M176 578 Q260 599 344 578" fill="none" stroke="#f3d1b0" stroke-width="3" opacity=".48"/>
+<path d="M185 677 Q260 700 335 677" class="pot-glint"/>
+<path d="M197 707 Q260 725 323 707" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".25"/>
 </g>
-<g fill="none" stroke="#b6d29b" stroke-width="1.8" opacity=".7"><path d="M31 129 Q59 168 80 218"/><path d="M42 201 Q77 235 112 272"/><path d="M333 140 Q298 180 271 219"/><path d="M316 205 Q280 247 245 276"/><path d="M127 80 Q139 130 143 179"/><path d="M231 79 Q219 130 216 179"/><path d="M184 30 Q180 80 178 132"/></g>
-<!-- face/eyes on central leaf -->
-<g class="eyes" fill="#20392b"><ellipse cx="169" cy="101" rx="3.8" ry="5"/><ellipse cx="195" cy="101" rx="3.8" ry="5"/></g>
-<path d="M174 114 Q182 122 190 114" fill="none" stroke="#31563a" stroke-width="2.5" stroke-linecap="round" class="mouth"/>
-<ellipse cx="159" cy="111" rx="5" ry="3" fill="#d78f78" opacity=".55"/><ellipse cx="205" cy="111" rx="5" ry="3" fill="#d78f78" opacity=".55"/>
-<!-- pot -->
-<path d="M117 331 L243 331 L228 432 Q180 451 132 432Z" fill="url(#pot)"/>
-<ellipse cx="180" cy="333" rx="65" ry="13" fill="#916345"/><ellipse cx="180" cy="329" rx="61" ry="10" fill="#6f5038"/>
-<path d="M135 349 Q180 363 225 349" fill="none" stroke="#f3d1aa" stroke-width="2" opacity=".5"/>
-<path d="M147 418 Q180 427 213 418" fill="none" stroke="#9a6749" stroke-width="2" opacity=".35"/>
-<path d="M153 438 Q180 446 207 438" fill="none" stroke="#fff0d5" stroke-width="2" opacity=".35"/>
-</svg></div>
-<div class="tap-hint" id="hint">TAP OLIVER TO SAY HELLO</div>
+<!-- Soft interaction ripples, positioned dynamically -->
+<g id="effects"></g>
+</svg>
 </div>
-<div class="caption">A LITTLE GREEN FRIEND, RIGHT AT YOUR FINGERTIPS</div>
-<nav class="bottom" aria-label="Plant options">
-<button class="action" aria-label="Care guide" onclick="openSheet('care')"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></button>
-<button class="action primary" aria-label="Talk to Oliver" onclick="talk()"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v3m-4 0h8"/></svg></button>
-<button class="action" aria-label="Growth memories" onclick="openSheet('diary')"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h6"/></svg></button>
-<button class="action" aria-label="Personalise plant" onclick="openSheet('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5"/></svg></button>
-</nav>
-<div class="sheet-backdrop" id="backdrop" onclick="closeSheet()"></div>
-<section class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="handle"></div><button class="close" onclick="closeSheet()" aria-label="Close">×</button><div id="sheetContent"></div></section>
-<div class="toast" id="toast"></div>
-</div>
+</main>
 <script>
-const $=id=>document.getElementById(id);let memories=JSON.parse(localStorage.getItem('iqp_memories')||'[]');let owner=localStorage.getItem('iqp_owner')||'';let plant=localStorage.getItem('iqp_plant')||'Oliver';let bubbleTimer;
-const greetings=["Hey, you made it! I was just growing a new leaf. 🌱","Psst… want to hear a little plant secret?","It's a lovely day to grow together, don't you think?","I'm glad you stopped by. How are you doing?"];
-let greetingIndex=0;
-function say(message){$('bubble').textContent=message;$('bubble').classList.add('show');$('character').classList.add('talking');$('hint').style.opacity='0';clearTimeout(bubbleTimer);if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(message.replace(/[🌱☀️💧💚]/gu,''));u.rate=.91;u.pitch=1.12;u.volume=.85;let voices=speechSynthesis.getVoices();let voice=voices.find(v=>/^en(-|_)(IN|GB|US)/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(voice)u.voice=voice;u.onend=()=> $('character').classList.remove('talking');u.onerror=()=> $('character').classList.remove('talking');speechSynthesis.speak(u)}else setTimeout(()=>$('character').classList.remove('talking'),1500);bubbleTimer=setTimeout(()=>{$('bubble').classList.remove('show');$('hint').style.opacity='1';$('character').classList.remove('talking')},5200)}
-function talk(){say(greetings[greetingIndex++%greetings.length])}
-$('character').addEventListener('click',talk);$('character').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();talk()}});
-function openSheet(type){let content='';if(type==='care')content='<div class="eyebrow">OLIVER\'S LITTLE GUIDE</div><h2>What I need to thrive.</h2><p>I'm a Golden Pothos. I don't need much—just a little attention and room to grow.</p><div class="careitem"><div class="careicon">💧</div><div><b>A drink, when I'm ready</b><span>Feel the top 2–3 cm of soil. Water when dry, then let the extra drain away. No fixed watering calendar needed.</span></div></div><div class="careitem"><div class="careicon">☀️</div><div><b>Gentle light</b><span>Bright, indirect light is my favourite. I can tolerate lower light, but I'll grow more slowly.</span></div></div><div class="careitem"><div class="careicon">🌡️</div><div><b>Keep me comfy</b><span>Normal warm indoor temperatures suit me. Keep me away from cold drafts.</span></div></div><div class="careitem"><div class="careicon">🐾</div><div><b>A note about curious paws</b><span>Golden Pothos can be harmful if chewed or swallowed. Keep me away from pets and children.</span></div></div>';
-if(type==='diary')content='<div class="eyebrow">LITTLE MOMENTS, KEPT</div><h2>Our growing story.</h2><p>Save a small memory from today. A new leaf, a sunny corner, or simply a hello.</p><label class="fieldlabel" for="memoryText">A note for the diary</label><input id="memoryText" class="textinput" placeholder="Today, Oliver..."><button class="save" onclick="saveMemory()">Save this moment</button><div id="memories">'+(memories.length?memories.map(m=>'<div class="memory"><small>'+new Date(m.date).toLocaleDateString()+'</small>'+escapeHtml(m.text)+'</div>').join(''):'<div class="memory" style="color:#9aa397">Our first memory is waiting to happen 🌱</div>')+'</div>';
-if(type==='profile')content='<div class="eyebrow">A LITTLE INTRODUCTION</div><h2>Let's get acquainted.</h2><p>Tell me what you'd like me to call you. You can give me a new name too.</p><label class="fieldlabel" for="ownerName">Your name</label><input id="ownerName" class="textinput" placeholder="Your name" value="'+escapeAttr(owner)+'"><label class="fieldlabel" for="plantName">My name</label><input id="plantName" class="textinput" value="'+escapeAttr(plant)+'"><button class="save" onclick="saveProfile()">Save our names</button>';
-$('sheetContent').innerHTML=content;$('sheet').classList.add('open');$('backdrop').classList.add('open')}
-function closeSheet(){$('sheet').classList.remove('open');$('backdrop').classList.remove('open')}
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(s){return escapeHtml(s)}
-function saveMemory(){let t=$('memoryText').value.trim();if(!t){toast('Add a little memory first.');return}memories.unshift({text:t,date:new Date().toISOString()});localStorage.setItem('iqp_memories',JSON.stringify(memories));openSheet('diary');toast('A little moment saved 💚')}
-function saveProfile(){owner=$('ownerName').value.trim();plant=$('plantName').value.trim()||'Oliver';localStorage.setItem('iqp_owner',owner);localStorage.setItem('iqp_plant',plant);closeSheet();say('Lovely. You can call me '+plant+'. I think we are going to grow just fine together.')}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-setTimeout(()=>{if(!sessionStorage.getItem('iqp_greeted')){say('Hi'+(owner?' '+owner:'')+'! I'm '+plant+'. Tap me whenever you feel like talking.');sessionStorage.setItem('iqp_greeted','1')}},900);
+(()=>{
+const surface=document.getElementById('touchSurface');
+const svg=document.getElementById('plant');
+const leaves=[...svg.querySelectorAll('.leaf')];
+const effects=document.getElementById('effects');
+let lastPoint=null,holdTimer=null,held=false,lastTouch=0;
+const ns='http://www.w3.org/2000/svg';
+function localPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function closestLeaf(x,y){let best=null,dist=Infinity;for(const leaf of leaves){const b=leaf.getBBox();const cx=b.x+b.width/2,cy=b.y+b.height/2;const d=Math.hypot((cx-x)*.9,cy-y);if(d<dist){dist=d;best=leaf}}return best}
+function animateLeaf(leaf,x){if(!leaf)return;leaf.classList.add('touched');const box=leaf.getBBox();const center=box.x+box.width/2;const direction=x<center?1:-1;const amount=Math.max(8,Math.min(24,Math.abs(x-center)*.16))*direction;leaf.animate([{transform:'rotate(0deg)'},{transform:'rotate('+amount+'deg)'},{transform:'rotate('+(-amount*.34)+'deg)'},{transform:'rotate(0deg)'}],{duration:780,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>leaf.classList.remove('touched')}
+function ripple(x,y){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','9');c.setAttribute('class','ripple active');effects.appendChild(c);setTimeout(()=>c.remove(),900)}
+function pollen(x,y){for(let i=0;i<5;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x+(Math.random()-.5)*18);c.setAttribute('cy',y+(Math.random()-.5)*18);c.setAttribute('r',String(2+Math.random()*2));c.setAttribute('class','pollen fly');c.style.setProperty('--dx',(Math.random()-.5)*100+'px');c.style.setProperty('--dy',(-30-Math.random()*65)+'px');effects.appendChild(c);setTimeout(()=>c.remove(),1600)}}
+function react(e){const p=localPoint(e);const leaf=closestLeaf(p.x,p.y);animateLeaf(leaf,p.x);ripple(p.x,p.y);pollen(p.x,p.y);surface.animate([{transform:'scale(1)'},{transform:'scale(1.008)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'})}
+surface.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;lastTouch=Date.now();held=false;const p=localPoint(e);lastPoint=p;holdTimer=setTimeout(()=>{held=true;pollen(p.x,p.y);leaves.forEach((l,i)=>setTimeout(()=>animateLeaf(l,p.x+(i%2?12:-12)),i*55))},520);surface.setPointerCapture?.(e.pointerId)});
+surface.addEventListener('pointerup',e=>{clearTimeout(holdTimer);if(!held){react(e)}});
+surface.addEventListener('pointercancel',()=>clearTimeout(holdTimer));
+surface.addEventListener('pointermove',e=>{if(e.buttons===0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&lastPoint){const p=localPoint(e);if(Math.hypot(p.x-lastPoint.x,p.y-lastPoint.y)>32){animateLeaf(closestLeaf(p.x,p.y),p.x);lastPoint=p}}});
+surface.addEventListener('click',e=>{if(Date.now()-lastTouch<450)return;react(e)});
+})();
 </script>
 </body></html>
