@@ -111,7 +111,7 @@ const leafSpecs=[
  [-1.65,1.15,.42,leafMatA],[-.95,1.22,.42,leafMatB],[-.35,1.35,.43,leafMatA],[.35,1.34,.44,leafMatB],[.95,1.2,.42,leafMatA],[1.62,1.08,.4,leafMatB],
  [-2.05,.8,.35,leafMatB],[-1.38,.78,.36,leafMatA],[-.55,.92,.35,leafMatB],[.48,.88,.36,leafMatA],[1.35,.78,.36,leafMatB],[2.02,.72,.34,leafMatA]
 ];
-leafSpecs.forEach((s,i)=>{const p=makeLeaf(canopy,s[1],s[2],s[3],s[4],i*.8);p.position.set(Math.sin(s[0])*s[2]*.28,.04+Math.cos(s[0])*.18,Math.cos(s[0])*.24);p.rotation.z=s[0];p.rotation.x=Math.cos(s[0])*.42;p.rotation.y=Math.sin(s[0])*.2});
+leafSpecs.forEach((s,i)=>{const p=makeLeaf(canopy,s[0],s[1],s[2],s[3],i*.8);p.position.set(Math.sin(s[0])*s[1]*.28,.04+Math.cos(s[0])*.18,Math.cos(s[0])*.24);p.rotation.z=s[0];p.rotation.x=Math.cos(s[0])*.42;p.rotation.y=Math.sin(s[0])*.2});
 // stems arc from the soil into the canopy
 const stemMat=new THREE.MeshStandardMaterial({color:0x547d43,roughness:.65});
 for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-.1,0),new THREE.Vector3(Math.sin(a)*.24,.38,Math.cos(a)*.24),new THREE.Vector3(Math.sin(a)*.48,1.0,Math.cos(a)*.42),new THREE.Vector3(Math.sin(a)*.72,1.45,Math.cos(a)*.55)]);canopy.add(new THREE.Mesh(new THREE.TubeGeometry(curve,28,.025,7,false),stemMat))}
@@ -138,7 +138,7 @@ document.querySelector('#sound').addEventListener('click',e=>{soundOn=!soundOn;e
 
 // Pointer gestures: slow movement over a leaf is a soft stroke; quick repeated contact is a playful poke.
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,dragging=false,rotY=0,rotX=0,velY=0,activeLeaf=null,strokeTimer=null;
-function pickLeaf(clientX,clientY){const r=canvas.getBoundingClientRect();pointer.x=(clientX-r.left)/r.width*2-1;pointer.y=-((clientY-r.top)/r.height*2-1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(leaves,true);return hits.length?hits[0].object:null}
+function pickLeaf(clientX,clientY){const r=canvas.getBoundingClientRect();pointer.x=(clientX-r.left)/r.width*2-1;pointer.y=-((clientY-r.top)/r.height*2-1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(leaves,true);if(!hits.length)return null;let p=hits[0].object;while(p&&!leaves.includes(p))p=p.parent;return p||null}
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,time:performance.now(),lastX:e.clientX,lastY:e.clientY,moved:0,leaf:pickLeaf(e.clientX,e.clientY)};dragging=false;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.lastX,dy=e.clientY-down.lastY;down.moved+=Math.abs(dx)+Math.abs(dy);if(down.moved>5){dragging=true;rotY+=dx*.008;rotX=Math.max(-.18,Math.min(.25,rotX+dy*.003));velY=dx*.001;down.lastX=e.clientX;down.lastY=e.clientY; if(down.leaf&&Math.abs(dx)+Math.abs(dy)>1){activeLeaf=down.leaf;activeLeaf.userData.touched=performance.now();}}});
 canvas.addEventListener('pointerup',e=>{if(!down)return;const elapsed=performance.now()-down.time;const wasDrag=dragging;const hit=down.leaf;down=null;if(wasDrag){showMood('Look at me from every side!');return}const now=performance.now();if(hit){if(elapsed>260){hit.userData.touched=now;showMood('Hehe… that tickles!');happyUntil=now+1300;playTone(620,.08)}else{tapReaction(now)} }else{tapReaction(now)}});
