@@ -77,7 +77,7 @@ for(const x of [-.29,.29]){
  const iris=new THREE.Mesh(new THREE.SphereGeometry(.112,24,20),irisMat);iris.position.set(0,-.005,.145);iris.scale.z=.48;eye.add(iris);
  const pupil=new THREE.Mesh(new THREE.SphereGeometry(.072,20,16),pupilMat);pupil.position.set(0,-.005,.19);pupil.scale.z=.42;eye.add(pupil);
  const glint=new THREE.Mesh(new THREE.SphereGeometry(.027,12,12),glintMat);glint.position.set(-.035,.045,.22);eye.add(glint);
- eyes.push({eye,white,iris,pupil});
+ eyes.push({eye,white,iris,pupil});const tear=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),new THREE.MeshPhysicalMaterial({color:0x8bc9dc,roughness:.08,transparent:true,opacity:.9}));tear.scale.set(.65,1.25,.45);tear.position.set(x,.0,.2);face.add(tear);tears.push(tear);
 }
 const browMat=new THREE.MeshStandardMaterial({color:0x573b29,roughness:.8});
 for(const x of [-.29,.29]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.16,4,8),browMat);b.position.set(x,.34,.1);b.rotation.z=x<0?-.23:.23;face.add(b)}
@@ -159,7 +159,7 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
  // brief blinks, eye moisture when Oliver feels hurt
  if(now>blinkAt){blink=.0;blinkAt=now+2200+Math.random()*2800}
  const blinkFactor=now>blinkAt-150?Math.max(.12,Math.abs(now-(blinkAt-75))/75):1;
- eyes.forEach(o=>{o.eye.scale.y=blinkFactor*(sad?.82:1)});
+ eyes.forEach(o=>{o.eye.scale.y=blinkFactor*(sad?.82:1)});tears.forEach(q=>{q.scale.set(sad?.65:0,sad?1.25:0,sad?.45:0);q.position.y=sad?-.13:0});
  // water stream arcs towards the soil and sparkles
  drops.forEach(d=>{d.life+=16;const q=Math.max(0,(d.life-d.delay)/650);d.mesh.position.y=.35-q*1.45;d.mesh.position.x=1.7-q*.9;d.mesh.position.z=.6+q*.18;d.mesh.scale.setScalar(Math.max(.05,1-q));if(d.life>d.delay+700){scene.remove(d.mesh);d.dead=true}});for(let i=drops.length-1;i>=0;i--)if(drops[i].dead)drops.splice(i,1);
  jug.rotation.z=Math.sin(t*.7)*.025;
