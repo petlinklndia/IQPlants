@@ -71,7 +71,8 @@ const eyeWhite=new THREE.MeshStandardMaterial({color:0xfff7e9,roughness:.35});
 const irisMat=new THREE.MeshStandardMaterial({color:0x6c512b,roughness:.24});
 const pupilMat=new THREE.MeshStandardMaterial({color:0x171c15,roughness:.15});
 const glintMat=new THREE.MeshBasicMaterial({color:0xffffff});
-const eyes=[];\nconst tears=[];
+const eyes=[];
+const tears=[];
 for(const x of [-.29,.29]){
  const eye=new THREE.Group();eye.position.set(x,.08,.08);face.add(eye);
  const white=new THREE.Mesh(new THREE.SphereGeometry(.18,24,20),eyeWhite);white.scale.set(.82,1.08,.42);eye.add(white);
