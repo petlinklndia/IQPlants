@@ -13,7 +13,7 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 .ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#c9d5bd38,transparent 43%)}
 .plant-wrap{position:relative;width:min(100vw,680px);height:min(94svh,900px);display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
 .plant-wrap:active{cursor:grabbing}
-.plant{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 24px #435b3820);overflow:visible}
+.plant{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 24px #435b3820);transform:scale(var(--growth-scale,.43));transform-origin:50% 52%;transition:transform 1.35s cubic-bezier(.2,.8,.2,1)}
 .plant-ground{transform-origin:center;animation:groundBreath 6s ease-in-out infinite}
 .stem{fill:none;stroke:#47764b;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
 .stem.fine{stroke-width:3.6}
@@ -53,6 +53,12 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 .companion-card{width:min(100%,560px);margin:0 auto;background:#fffdf4f2;backdrop-filter:blur(18px);border:1px solid #ffffffb8;border-radius:26px;padding:22px;color:#344b36;box-shadow:0 16px 60px #344b3622;max-height:70svh;overflow:auto}
 .companion-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .companion-eyebrow{font:600 10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#829477}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.plant-action{border:1px solid #dce5d5;background:#f5f6ef;border-radius:14px;padding:12px 10px;text-align:left;color:#3c5b40;font:500 12px 'DM Sans',sans-serif;min-height:56px}
+.plant-action span{display:block;font-size:10px;color:#84927c;font-weight:400;margin-top:4px}
+.growth-meter{height:7px;border-radius:99px;background:#e5eadf;overflow:hidden;margin:10px 0 6px}
+.growth-meter>i{display:block;height:100%;width:var(--growth-progress,8%);background:linear-gradient(90deg,#9bb77d,#477b4d);border-radius:99px;transition:width .7s ease}
+.action-feedback{padding:10px 12px;background:#edf2e7;border-radius:12px;margin-top:10px;font-size:12px;color:#476247;min-height:40px}
 .companion-title{font:500 25px Georgia,serif;margin:7px 0 5px;color:#294a32}
 .companion-copy{font:400 13px/1.6 'DM Sans',sans-serif;color:#6d7968;margin:0}
 .companion-close{border:0;background:#e9eddf;color:#36543a;border-radius:50%;width:36px;height:36px;font-size:20px}
@@ -160,12 +166,36 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
   const layerContent=document.getElementById('layerContent');
   const ns='http://www.w3.org/2000/svg';
   const panels={
-    care:{title:"Let's keep me happy",intro:"A tiny check-in for your Golden Pothos.",html:"<strong>First, let's check my soil.</strong><br>Feel the top 2–3 cm. If it feels dry, water thoroughly and let excess water drain. If it still feels damp, wait and check again in a few days.<p><strong>My happy place:</strong> bright, indirect light. Keep me away from harsh afternoon sun and cold drafts.</p><p><strong>Pet note:</strong> Golden Pothos can be harmful if chewed by cats or dogs. Keep me out of their reach.</p>"},
-    journal:{title:"Look how we're growing",intro:"Your little timeline of moments together.",html:"<strong>Your growth journal is ready for its first memory.</strong><br>In the connected version, you'll be able to add photos and notes here and watch our story grow over time.<p class='layer-note'>Photo uploads and private syncing will be connected when the secure owner account layer is added.</p>"},
+    care:{title:"Let's keep me happy",intro:"Small check-ins help me thrive. Don't water by calendar.",html:"<strong>What would you like to do together?</strong><div class='action-grid'><button class='plant-action' data-action='soil'>🪴 Check my soil<span>Is the top soil dry?</span></button><button class='plant-action' data-action='water'>💧 I watered Oliver<span>Log today's watering</span></button><button class='plant-action' data-action='light'>☀️ Check my light<span>Find my happy spot</span></button><button class='plant-action' data-action='leaf'>🌱 I see a new leaf!<span>Record real growth</span></button></div><div class='action-feedback' id='actionFeedback'>Touch an action and I'll respond.</div><p><strong>My happy place:</strong> bright, indirect light. Avoid harsh afternoon sun.</p><p><strong>Pet note:</strong> Golden Pothos can be harmful if chewed by cats or dogs. Keep me out of their reach.</p>"},
+    journal:{title:"Look how we're growing",intro:"Oliver grows on screen as your real plant grows.",html:"<strong id='growthStageLabel'>My first little days</strong><div class='growth-meter'><i id='growthProgress'></i></div><p id='growthSummary'>A little starter plant. Each time you spot and record a real new leaf, I'll grow a little too.</p><div class='action-grid'><button class='plant-action' data-action='leaf'>🌱 Record a new leaf<span>Grow Oliver's appearance</span></button><button class='plant-action' data-action='photo'>📷 Add a photo<span>Keep a growth memory</span></button></div><div class='action-feedback' id='actionFeedback'>Growth is based on your real-life observations, not watering taps.</div><p class='layer-note'>This preview saves progress on this device only. Secure photo storage and syncing will be added with owner accounts.</p>"},
     story:{title:"Every plant has a story",intro:"A gift that keeps growing.",html:"<strong>Oliver was chosen to bring a little calm and joy into your space.</strong><br>Leave a note for the person who received me, or keep the message that came with your plant close by.<p class='layer-note'>Personal gift messages will be linked to each plant's unique NFC identity.</p>"},
     chat:{title:"What's on your mind?",intro:"Talk to Oliver. No gardening jargon required.",html:"<strong>Ask me about my leaves, light, or watering.</strong><br><textarea id='chatQuestion' placeholder='e.g. Why are one of my leaves turning yellow?'></textarea><p class='layer-note'>Oliver's AI conversation will be connected through a secure server layer. This preview doesn't send or store your message yet.</p>"}
   };
-  function openLayer(tab='care'){const p=panels[tab];layerTitle.textContent=p.title;layerIntro.textContent=p.intro;layerContent.innerHTML=p.html;document.querySelectorAll('.layer-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));layer.classList.add('open');}
+  const storeKey='iqplants-oliver-demo-v1';
+  let plantState={growth:0,lastWatered:null,soil:null};
+  try{plantState={...plantState,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(_){}
+  const growthNames=['My first little days','A few new leaves','Growing with confidence','A lovely leafy friend','Full and flourishing','A lush little companion'];
+  function saveState(){try{localStorage.setItem(storeKey,JSON.stringify(plantState))}catch(_){}}
+  function applyGrowth(){
+    const stage=Math.min(5,plantState.growth||0);
+    svg.style.setProperty('--growth-scale',(.43+stage*.085).toFixed(3));
+    svg.style.setProperty('--growth-progress',Math.min(100,8+stage*18)+'%');
+    const label=document.getElementById('growthStageLabel');if(label)label.textContent=growthNames[stage];
+    const progress=document.getElementById('growthProgress');if(progress)progress.style.width=Math.min(100,8+stage*18)+'%';
+    const summary=document.getElementById('growthSummary');if(summary)summary.textContent=stage===0?'A little starter plant. Each time you spot and record a real new leaf, I will grow a little too.':'You have recorded '+stage+' growth milestones. Oliver is looking a little fuller!';
+  }
+  function feedback(message){const box=document.getElementById('actionFeedback');if(box)box.textContent=message;}
+  function doAction(action){
+    if(action==='soil'){const box=document.getElementById('actionFeedback');if(box)box.innerHTML='Feel the top 2–3 cm: <button class="plant-action" data-action="dry">Dry — water me</button> <button class="plant-action" data-action="damp">Still damp — wait</button>';}
+    else if(action==='dry'){plantState.soil='dry';saveState();feedback('Good check! Give me a thorough drink, then let excess water drain away.');}
+    else if(action==='damp'){plantState.soil='damp';saveState();feedback('Thanks for checking. No watering needed right now — let us check again later.');}
+    else if(action==='water'){plantState.lastWatered=new Date().toISOString();saveState();feedback('Watering logged. A watering log does not make me grow instantly — steady care over time does.');}
+    else if(action==='light'){feedback('I like bright, indirect light. Turn my pot a little every week or two so all my leaves get a chance at the light.');}
+    else if(action==='leaf'){if(plantState.growth<5)plantState.growth++;saveState();applyGrowth();feedback('A new leaf! I have grown a little on screen to celebrate your real-life update.');pollen(260,250,12);gust();}
+    else if(action==='photo'){feedback('Photo memories will be enabled with secure owner accounts and private photo storage.');}
+  }
+  layerContent.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)doAction(b.dataset.action)});
+  function openLayer(tab='care'){const p=panels[tab];layerTitle.textContent=p.title;layerIntro.textContent=p.intro;layerContent.innerHTML=p.html;document.querySelectorAll('.layer-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));layer.classList.add('open');applyGrowth();}
   document.getElementById('closeLayer').addEventListener('click',()=>layer.classList.remove('open'));
   document.querySelectorAll('.layer-tab').forEach(b=>b.addEventListener('click',()=>openLayer(b.dataset.tab)));
   let pointer=null, holdTimer=null, longPressed=false, lastReact=0, windTimer=null;
