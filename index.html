@@ -1,277 +1,332 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f2f1e8"><title>Oliver · IQ Plants</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<meta name="description" content="Meet your IQ Plants companion. A little green world that grows with you.">
+<title>Oliver · IQ Plants Companion</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
-:root{--bg:#f2f1e8;--green:#315f40}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root{color-scheme:light;--ivory:#f4f0e6;--ivory-deep:#ece7da;--sage:#78876a;--sage-pale:#e6eadf;--leaf:#365b3c;--leaf-dark:#24432f;--ink:#354435;--muted:#7b8575;--terra:#b87955;--card:#fbfaf5;--line:#e3e5d9;--shadow:0 18px 55px #344b3615}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
-body{overscroll-behavior:none;touch-action:pan-x pan-y}
-.experience{position:relative;width:100%;height:100%;height:100svh;min-height:480px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#e5eadb 0%,#eef0e5 43%,#f2f1e8 76%);isolation:isolate}
-.ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#c9d5bd38,transparent 43%)}
-.plant-wrap{position:relative;width:min(100vw,680px);height:min(94svh,900px);display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
-.plant-wrap:active{cursor:grabbing}
-.plant{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 24px 24px #435b3820);transform:scale(var(--growth-scale,.43));transform-origin:50% 52%;transition:transform 1.35s cubic-bezier(.2,.8,.2,1)}
-.plant-ground{transform-origin:center;animation:groundBreath 6s ease-in-out infinite}
-.stem{fill:none;stroke:#47764b;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
-.stem.fine{stroke-width:3.6}
-.leaf{transform-box:fill-box;transform-origin:50% 92%;will-change:transform;animation:leafSway var(--duration,5s) ease-in-out infinite;animation-delay:var(--delay,0s);pointer-events:all;cursor:pointer;transition:filter .25s ease}
-.leaf:nth-child(odd){--duration:5.8s}.leaf:nth-child(even){--duration:4.7s}
-.leaf .blade{stroke:#315f40;stroke-width:1.35;stroke-linejoin:round}
-.leaf .vein{fill:none;stroke:#b9d39a;stroke-width:1.5;stroke-linecap:round;opacity:.68}
-.leaf .vein2{fill:none;stroke:#b9d39a;stroke-width:.8;opacity:.4}
-.leaf.touched{animation:none!important;filter:brightness(1.08) saturate(1.08)}
-.stems{transform-box:fill-box;transform-origin:50% 95%;animation:stemSway 8s ease-in-out infinite}
-@keyframes stemSway{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.55deg)}}
-.experience.gust .leaf{animation-duration:2.2s!important}
-.experience.gust .stems{animation-duration:2.8s!important}
-.leaf .shine{fill:#ffffff;opacity:0;transition:opacity .3s}
-.leaf.touched .shine{opacity:.2}
-.pot-group{transform-origin:50% 90%;animation:potBreath 7s ease-in-out infinite}
-.soil{fill:#574c36}.pot{stroke:#a87855;stroke-width:1.2}
-.pot-glint{fill:none;stroke:#f4d8b8;stroke-width:2;opacity:.45;stroke-linecap:round}
-.ripple{fill:none;stroke:#a8c398;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
-.ripple.active{animation:ripple .8s ease-out forwards}
-.pollen{fill:#d5bd82;opacity:0;pointer-events:none}
-.pollen.fly{animation:pollenFloat 1.5s ease-out forwards}
-.bud{transform-box:fill-box;transform-origin:50% 100%;animation:budGrow 8s ease-in-out infinite}
-@keyframes leafSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.4deg)}}
-@keyframes groundBreath{0%,100%{transform:scaleX(1);opacity:.75}50%{transform:scaleX(1.04);opacity:1}}
-@keyframes potBreath{0%,100%{transform:rotate(-.25deg)}50%{transform:rotate(.25deg)}}
-@keyframes ripple{0%{opacity:.55;transform:scale(.25)}100%{opacity:0;transform:scale(2.4)}}
-@keyframes pollenFloat{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.65}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
-@keyframes budGrow{0%,80%,100%{transform:scale(.94) rotate(-2deg)}90%{transform:scale(1.08) rotate(3deg)}}
-@media(min-width:700px){.plant-wrap{height:min(96svh,940px);width:min(70vw,650px)}}
-@media(max-height:620px){.plant-wrap{height:98svh;width:auto;max-width:100vw}}
-@media(prefers-reduced-motion:reduce){.leaf,.pot-group,.plant-ground,.bud{animation:none!important}}
-
-/* Companion layer stays hidden until Oliver's pot is touched. */
-.companion-layer{position:absolute;inset:auto 0 0;z-index:5;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
-.companion-layer.open{transform:translateY(0);opacity:1;pointer-events:auto}
-.companion-card{width:min(100%,560px);margin:0 auto;background:#fffdf4f2;backdrop-filter:blur(18px);border:1px solid #ffffffb8;border-radius:26px;padding:22px;color:#344b36;box-shadow:0 16px 60px #344b3622;max-height:70svh;overflow:auto}
-.companion-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.companion-eyebrow{font:600 10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#829477}
-.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
-.plant-action{border:1px solid #dce5d5;background:#f5f6ef;border-radius:14px;padding:12px 10px;text-align:left;color:#3c5b40;font:500 12px 'DM Sans',sans-serif;min-height:56px}
-.plant-action span{display:block;font-size:10px;color:#84927c;font-weight:400;margin-top:4px}
-.growth-meter{height:7px;border-radius:99px;background:#e5eadf;overflow:hidden;margin:10px 0 6px}
-.growth-meter>i{display:block;height:100%;width:var(--growth-progress,8%);background:linear-gradient(90deg,#9bb77d,#477b4d);border-radius:99px;transition:width .7s ease}
-.action-feedback{padding:10px 12px;background:#edf2e7;border-radius:12px;margin-top:10px;font-size:12px;color:#476247;min-height:40px}
-.companion-title{font:500 25px Georgia,serif;margin:7px 0 5px;color:#294a32}
-.companion-copy{font:400 13px/1.6 'DM Sans',sans-serif;color:#6d7968;margin:0}
-.companion-close{border:0;background:#e9eddf;color:#36543a;border-radius:50%;width:36px;height:36px;font-size:20px}
-.layer-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0 14px}
-.layer-tab{border:0;border-radius:13px;background:#edf0e6;padding:10px 4px;color:#60745c;font:500 11px 'DM Sans',sans-serif}
-.layer-tab.active{background:#365f40;color:#fff}
-.layer-content{font:13px/1.65 'DM Sans',sans-serif;color:#53644f;min-height:88px}
-.layer-content strong{color:#36543a}
-.layer-content textarea{width:100%;min-height:74px;border:1px solid #dce4d5;border-radius:12px;padding:10px;background:#fffef9;font:13px 'DM Sans',sans-serif;color:#344b36;resize:vertical}
-.layer-note{font-size:11px;color:#87917f;margin-top:8px}
-.face{pointer-events:none}
-.face-eye{fill:#493b2e;transform-box:fill-box;transform-origin:center;animation:faceBlink 5.8s infinite}
-.face-smile{fill:none;stroke:#493b2e;stroke-width:3.2;stroke-linecap:round}
-@keyframes faceBlink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.12)}}
-@media(min-width:700px){.companion-layer{bottom:18px}.companion-card{max-height:60svh}}
-
+html,body{margin:0;min-height:100%;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif}
+body{min-height:100svh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #78916c;outline-offset:3px}
+.app{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#e9ecdf 0%,#f0eee4 45%,var(--ivory) 78%);isolation:isolate}
+.app:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 88%,#cbd6bd40,transparent 42%),linear-gradient(120deg,#fff8 0%,transparent 42%);z-index:-1}
+.topbar{height:68px;padding:calc(14px + env(safe-area-inset-top)) 22px 10px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+.brand{font-size:11px;letter-spacing:.2em;font-weight:700;color:#66765b}
+.brand span{font-weight:400;letter-spacing:.12em;color:#9a9e8e;margin-left:7px}
+.sound-toggle{border:1px solid #dfe3d5;background:#f8f7f0c9;color:#65765d;border-radius:999px;padding:8px 11px;display:flex;align-items:center;gap:7px;font-size:11px}
+.sound-toggle svg{width:15px;height:15px}
+.scene{min-height:calc(100svh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 22px;position:relative}
+.hello{position:absolute;top:4.5%;text-align:center;z-index:2;pointer-events:none;transition:opacity .35s}
+.hello .eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#8a987d}
+.hello h1{font:500 clamp(29px,7vw,38px)/1.15 'Playfair Display',serif;margin:9px 0 5px;color:#344b36}
+.hello p{font-size:12px;color:#7e8877;margin:0}
+.plant-stage{width:min(100%,520px);height:min(70svh,640px);min-height:410px;display:grid;place-items:center;position:relative;margin-top:28px;touch-action:pan-y}
+.plant-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 18px #40583a17)}
+.ground{transform-origin:center;animation:groundPulse 7s ease-in-out infinite}
+.canopy{transform-origin:50% 88%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.stems{fill:none;stroke:#4b7950;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.stems .thin{stroke-width:3.1}
+.leaf{transform-box:fill-box;transform-origin:50% 92%;animation:leafIdle var(--dur,6s) ease-in-out infinite;animation-delay:var(--delay,0s);cursor:pointer;transition:filter .2s}
+.leaf path:first-child{stroke:#315f40;stroke-width:1.1;stroke-linejoin:round}
+.leaf .vein{fill:none;stroke:#c5d9a5;stroke-width:1.45;stroke-linecap:round;opacity:.62;pointer-events:none}
+.leaf .secondary{fill:none;stroke:#d0dfaF;stroke-width:.8;opacity:.38;pointer-events:none}
+.leaf:focus{outline:none;filter:brightness(1.12)}
+.leaf.touched{animation:leafTouch .72s ease-out}
+.leaf .shine{fill:#fff;opacity:0;pointer-events:none}
+.plant-stage.breeze .leaf{animation-duration:2.4s}
+.pot-group{transform-origin:50% 92%;animation:potBreath 8s ease-in-out infinite}
+.pot-face .eye{fill:#514234;transform-box:fill-box;transform-origin:center;animation:blink 6.4s infinite}
+.pot-face .smile{fill:none;stroke:#514234;stroke-width:2.8;stroke-linecap:round}
+.pot-face .blush{fill:#d98e79;opacity:.2}
+.new-leaf{transform-box:fill-box;transform-origin:50% 100%;animation:unfurl 5s ease-in-out infinite}
+@keyframes leafIdle{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(2deg)}}
+@keyframes leafTouch{0%{transform:rotate(0) scale(1)}32%{transform:rotate(10deg) scale(1.035)}68%{transform:rotate(-4deg)}100%{transform:rotate(0) scale(1)}}
+@keyframes potBreath{0%,100%{transform:rotate(-.18deg)}50%{transform:rotate(.18deg)}}
+@keyframes groundPulse{0%,100%{transform:scaleX(1);opacity:.65}50%{transform:scaleX(1.04);opacity:.9}}
+@keyframes blink{0%,43%,46%,100%{transform:scaleY(1)}44.5%{transform:scaleY(.12)}}
+@keyframes unfurl{0%,75%,100%{transform:scale(.94) rotate(-2deg)}87%{transform:scale(1.06) rotate(3deg)}}
+.touch-hint{position:absolute;bottom:4.5%;font-size:11px;color:#8b9582;letter-spacing:.025em;display:flex;align-items:center;gap:8px;transition:opacity .35s}
+.touch-hint .dot{width:5px;height:5px;border-radius:50%;background:#9baa8b;box-shadow:0 0 0 4px #9baa8b20}
+.quick-actions{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);display:flex;gap:9px;padding:8px;background:#fbfaf1e8;border:1px solid #fff;border-radius:999px;box-shadow:0 10px 35px #3d52321c;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s;z-index:4;backdrop-filter:blur(14px);white-space:nowrap}
+.quick-actions.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.quick-action{width:43px;height:43px;border:0;border-radius:50%;background:#edf0e6;color:#526b4d;display:grid;place-items:center;position:relative}
+.quick-action svg{width:19px;height:19px}
+.quick-action:active{transform:scale(.94)}
+.quick-action[data-label]:after{content:attr(data-label);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);background:#354b36;color:white;padding:5px 8px;border-radius:7px;font-size:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.quick-action:focus-visible:after{opacity:1}
+.bubble{position:absolute;z-index:5;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#fffdf6;border:1px solid #fff;border-radius:15px;padding:11px 15px;box-shadow:var(--shadow);font:500 13px 'Playfair Display',serif;color:#40583d;max-width:min(86vw,340px);text-align:center;transition:.25s}
+.bubble.show{opacity:1;transform:translate(-50%,0)}
+.sheet-backdrop{position:fixed;inset:0;background:#27372835;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;max-height:min(78svh,690px);overflow:auto;background:var(--card);border-radius:25px 25px 0 0;padding:12px 21px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px #2c3e2b20;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{transform:translateY(0)}
+.sheet-handle{width:38px;height:4px;border-radius:99px;background:#d9dfd1;margin:0 auto 17px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#87947b;font-weight:600}
+.sheet h2{font:500 25px/1.2 'Playfair Display',serif;color:#334b35;margin:5px 0 6px}
+.sheet-intro{font-size:12px;line-height:1.55;color:#7a8574;margin:0}
+.close{border:0;background:#edf0e7;color:#5d7155;width:34px;height:34px;border-radius:50%;font-size:21px;line-height:1}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:17px 0 13px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent;background:#eef0e8;color:#75816e;border-radius:999px;padding:9px 13px;font-size:11px;white-space:nowrap}
+.tab.active{background:#3d6042;color:white}
+.panel{font-size:13px;line-height:1.65;color:#5d6c58;padding-bottom:6px}
+.panel strong{color:#38543a}
+.panel p{margin:8px 0}
+.action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.action-card{border:1px solid #e2e7dc;background:#f5f6ef;border-radius:14px;padding:12px;text-align:left;color:#435b40;min-height:74px}
+.action-card .icon{font-size:18px;display:block;margin-bottom:6px}
+.action-card b{font-size:12px;font-weight:600;display:block}
+.action-card small{font-size:10px;color:#899482;display:block;margin-top:3px}
+.feedback{background:#edf2e8;border-radius:12px;padding:11px 12px;margin:12px 0;color:#50664b;font-size:12px;line-height:1.5}
+.progress{height:6px;border-radius:99px;background:#e5eadd;overflow:hidden;margin:11px 0 5px}
+.progress span{display:block;height:100%;background:#7d9b69;border-radius:99px;transition:width .6s}
+.field{width:100%;border:1px solid #e0e5da;background:#fffef9;border-radius:12px;padding:12px;color:#40553e;font-size:13px;margin:7px 0}
+textarea.field{min-height:88px;resize:vertical}
+.primary{border:0;border-radius:999px;background:#3d6042;color:white;padding:11px 16px;font-size:12px;font-weight:600}
+.secondary{border:1px solid #dfe5d9;border-radius:999px;background:#f5f6ef;color:#4e6749;padding:10px 14px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.memory-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #edf0e8}
+.memory-thumb{width:62px;height:62px;flex:0 0 62px;border-radius:12px;background:#e9eddf;display:grid;place-items:center;overflow:hidden}
+.memory-thumb img{width:100%;height:100%;object-fit:cover}
+.memory-item b{display:block;font-size:12px;color:#405640}
+.memory-item small{font-size:10px;color:#8a9583}
+.disclaimer{font-size:10px;line-height:1.5;color:#8b9584;margin-top:12px}
+.toast{position:fixed;z-index:20;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#354b36;color:#fff;border-radius:999px;padding:10px 15px;font-size:11px;box-shadow:var(--shadow);transition:.25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.scene{min-height:calc(100svh - 68px)}.plant-stage{height:min(72svh,690px);max-width:560px}.sheet{left:50%;right:auto;width:min(560px,100%);transform:translate(-50%,105%);border:1px solid #fff}.sheet.open{transform:translate(-50%,0)}.sheet-backdrop{background:#27372825}}
+@media(max-height:690px){.hello{top:1%}.plant-stage{height:62svh;min-height:340px;margin-top:25px}.touch-hint{bottom:2%}.quick-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="experience" aria-label="Oliver, your IQ Plants companion">
-<div class="ambient"></div>
-<div class="plant-wrap" id="touchSurface">
-<svg class="plant" id="plant" viewBox="0 0 520 760" role="img" aria-label="A lush, living Golden Pothos plant in a warm terracotta pot" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="leafDeep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#204d35"/><stop offset=".46" stop-color="#3e7849"/><stop offset="1" stop-color="#8eb96d"/></linearGradient>
-<linearGradient id="leafLight" x1="0" y1="1" x2=".9" y2=".1"><stop stop-color="#316844"/><stop offset=".55" stop-color="#639653"/><stop offset="1" stop-color="#b2cb7e"/></linearGradient>
-<linearGradient id="leafLime" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a7047"/><stop offset="1" stop-color="#a5c878"/></linearGradient>
-<linearGradient id="terra" x1="0" x2="1"><stop stop-color="#a86f4d"/><stop offset=".28" stop-color="#d7a47a"/><stop offset=".68" stop-color="#c18b64"/><stop offset="1" stop-color="#956044"/></linearGradient>
-<linearGradient id="soilGrad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#66553a"/><stop offset="1" stop-color="#3c3929"/></linearGradient>
-<radialGradient id="haloGrad"><stop stop-color="#fffef0" stop-opacity=".72"/><stop offset="1" stop-color="#fffef0" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="260" cy="660" rx="165" ry="30" fill="#8fa184" opacity=".13" class="plant-ground"/>
-<ellipse cx="260" cy="345" rx="225" ry="245" fill="url(#haloGrad)" opacity=".6"/>
-<!-- Main stems behind foliage -->
-<g class="stems">
-<path class="stem" d="M259 572 C220 500 188 438 139 363 C105 312 76 277 48 239"/>
-<path class="stem" d="M260 572 C303 495 333 425 384 350 C419 300 450 266 475 220"/>
-<path class="stem" d="M260 574 C247 477 250 394 234 302 C224 245 211 198 192 150"/>
-<path class="stem" d="M260 574 C276 474 286 392 294 305 C300 242 300 195 284 137"/>
-<path class="stem fine" d="M254 553 C194 510 151 467 111 416"/>
-<path class="stem fine" d="M266 548 C326 502 374 454 412 404"/>
-<path class="stem fine" d="M257 535 C223 468 209 402 194 344"/>
-</g>
-<!-- Leaves: each one can be touched independently -->
-<g class="leaf" data-leaf="1" style="--delay:-1s"><path class="blade" fill="url(#leafLight)" d="M139 365 C72 372 25 326 33 259 C39 214 72 185 101 177 C154 214 181 299 139 365Z"/><path class="vein" d="M101 178 Q110 277 139 365"/><path class="vein2" d="M100 250 Q69 241 51 229 M112 280 Q145 267 160 248 M125 322 Q93 310 70 289"/><path class="shine" d="M101 195 Q147 247 137 330 Q119 285 101 195Z"/></g>
-<g class="leaf" data-leaf="2" style="--delay:-2.4s"><path class="blade" fill="url(#leafDeep)" d="M381 354 C445 363 492 324 486 260 C482 215 451 181 421 169 C367 209 339 292 381 354Z"/><path class="vein" d="M421 170 Q411 267 381 354"/><path class="vein2" d="M420 238 Q452 225 470 211 M407 280 Q376 266 361 247 M394 319 Q427 302 450 281"/><path class="shine" d="M420 190 Q374 246 383 323 Q404 279 420 190Z"/></g>
-<g class="leaf" data-leaf="3" style="--delay:-.6s"><path class="blade" fill="url(#leafLime)" d="M231 303 C172 291 147 235 170 179 C187 137 222 116 252 112 C291 166 293 251 231 303Z"/><path class="vein" d="M252 113 Q232 217 231 303"/><path class="vein2" d="M235 180 Q205 166 187 150 M231 220 Q264 204 280 183 M230 261 Q199 247 178 225"/><path class="shine" d="M250 130 Q277 197 239 277 Q247 203 250 130Z"/></g>
-<g class="leaf" data-leaf="4" style="--delay:-3s"><path class="blade" fill="url(#leafLight)" d="M295 307 C355 293 379 235 356 180 C338 138 304 117 274 113 C235 168 233 254 295 307Z"/><path class="vein" d="M274 114 Q294 218 295 307"/><path class="vein2" d="M289 181 Q320 165 340 149 M295 223 Q262 206 246 186 M296 264 Q329 247 349 225"/><path class="shine" d="M276 130 Q247 198 286 279 Q279 203 276 130Z"/></g>
-<g class="leaf" data-leaf="5" style="--delay:-1.7s"><path class="blade" fill="url(#leafDeep)" d="M194 438 C128 442 87 402 94 349 C101 304 132 278 162 270 C211 315 235 390 194 438Z"/><path class="vein" d="M162 271 Q169 366 194 438"/><path class="vein2" d="M164 328 Q133 313 116 295 M176 365 Q207 347 220 329 M185 405 Q151 392 128 372"/><path class="shine" d="M163 286 Q207 342 191 416 Q177 356 163 286Z"/></g>
-<g class="leaf" data-leaf="6" style="--delay:-2.7s"><path class="blade" fill="url(#leafLime)" d="M328 438 C394 441 434 400 427 348 C421 303 390 278 360 270 C311 315 287 390 328 438Z"/><path class="vein" d="M360 271 Q353 366 328 438"/><path class="vein2" d="M358 328 Q389 312 405 294 M346 366 Q315 348 302 329 M337 405 Q372 391 393 371"/><path class="shine" d="M359 286 Q313 342 331 416 Q345 356 359 286Z"/></g>
-<g class="leaf" data-leaf="7" style="--delay:-.9s"><path class="blade" fill="url(#leafLight)" d="M111 472 C56 469 24 433 35 387 C45 350 74 330 101 326 C140 367 151 432 111 472Z"/><path class="vein" d="M101 327 Q98 406 111 472"/><path class="vein2" d="M98 375 Q69 362 54 348 M103 410 Q130 397 140 382"/></g>
-<g class="leaf" data-leaf="8" style="--delay:-2.1s"><path class="blade" fill="url(#leafDeep)" d="M409 475 C464 468 496 431 484 385 C475 349 446 329 419 326 C380 367 369 433 409 475Z"/><path class="vein" d="M419 327 Q422 406 409 475"/><path class="vein2" d="M422 375 Q451 361 466 347 M417 410 Q390 397 380 382"/></g>
-<g class="leaf" data-leaf="9" style="--delay:-3.5s"><path class="blade" fill="url(#leafLime)" d="M192 520 C137 511 113 470 130 427 C145 391 176 375 203 377 C235 423 238 488 192 520Z"/><path class="vein" d="M203 378 Q185 455 192 520"/><path class="vein2" d="M195 426 Q166 410 150 397 M193 466 Q220 451 231 435"/></g>
-<g class="leaf" data-leaf="10" style="--delay:-1.2s"><path class="blade" fill="url(#leafLight)" d="M328 520 C383 510 407 469 390 426 C375 390 344 375 317 377 C285 423 282 488 328 520Z"/><path class="vein" d="M317 378 Q335 455 328 520"/><path class="vein2" d="M325 426 Q354 410 370 397 M327 466 Q300 451 289 435"/></g>
-<!-- Small fresh unfurling leaf -->
-<g class="bud"><path d="M260 265 C225 235 236 197 260 180 C285 200 295 237 260 265Z" fill="url(#leafLime)" stroke="#3e7147" stroke-width="1.3"/><path d="M260 181 Q260 222 260 265" fill="none" stroke="#c3dba1" stroke-width="1.3"/></g>
-<!-- Pot and soil -->
-<g class="pot-group">
-<path d="M156 558 L364 558 L340 704 Q260 731 180 704Z" fill="url(#terra)" class="pot"/>
-<ellipse cx="260" cy="559" rx="106" ry="20" fill="#a26c4d"/>
-<ellipse cx="260" cy="554" rx="99" ry="15" fill="url(#soilGrad)"/>
-<path d="M176 578 Q260 599 344 578" fill="none" stroke="#f3d1b0" stroke-width="3" opacity=".48"/>
-<path d="M185 677 Q260 700 335 677" class="pot-glint"/>
-<path d="M197 707 Q260 725 323 707" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".25"/>
-</g>
-<!-- Oliver's friendly face, painted directly onto the pot -->
-<g class="face" aria-hidden="true">
-  <ellipse class="face-eye" cx="231" cy="631" rx="4.2" ry="5.4"/>
-  <ellipse class="face-eye" cx="289" cy="631" rx="4.2" ry="5.4"/>
-  <path class="face-smile" d="M239 648 Q260 666 281 648"/>
-  <circle cx="216" cy="644" r="7" fill="#d98f78" opacity=".22"/>
-  <circle cx="304" cy="644" r="7" fill="#d98f78" opacity=".22"/>
-</g>
-<!-- Soft interaction ripples, positioned dynamically -->
-<g id="effects"></g>
-</svg>
-</div>
-<section class="companion-layer" id="companionLayer" aria-live="polite" aria-label="Oliver's companion features">
-  <div class="companion-card">
-    <div class="companion-top">
-      <div><div class="companion-eyebrow">IQ Plants · Oliver</div><h1 class="companion-title" id="layerTitle">Hey, I'm Oliver!</h1><p class="companion-copy" id="layerIntro">A little green friend, growing right alongside you.</p></div>
-      <button class="companion-close" id="closeLayer" aria-label="Close">×</button>
+<main class="app" id="app">
+  <header class="topbar">
+    <div class="brand">IQ PLANTS <span>COMPANION</span></div>
+    <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Turn gentle sounds on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound off</span>
+    </button>
+  </header>
+  <section class="scene" aria-label="Oliver's little world">
+    <div class="hello" id="hello">
+      <div class="eyebrow">A little world of your own</div>
+      <h1 id="greeting">Hello, I'm Oliver.</h1>
+      <p id="subGreeting">Your little green companion.</p>
     </div>
-    <div class="layer-tabs" role="tablist" aria-label="Plant companion features">
-      <button class="layer-tab active" data-tab="care" role="tab">Care</button>
-      <button class="layer-tab" data-tab="journal" role="tab">Growth</button>
-      <button class="layer-tab" data-tab="story" role="tab">Story</button>
-      <button class="layer-tab" data-tab="chat" role="tab">Chat</button>
+    <div class="plant-stage" id="plantStage" aria-label="Touch Oliver's leaves to interact">
+      <svg class="plant-art" id="plantArt" viewBox="0 0 520 760" role="img" aria-label="Golden Pothos plant in a terracotta pot with a subtle face">
+        <defs>
+          <linearGradient id="leafA" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#234a32"/><stop offset=".5" stop-color="#4d8050"/><stop offset="1" stop-color="#a5c57b"/></linearGradient>
+          <linearGradient id="leafB" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#28563a"/><stop offset=".55" stop-color="#6d9c5c"/><stop offset="1" stop-color="#c0d18a"/></linearGradient>
+          <linearGradient id="leafC" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#326b43"/><stop offset=".6" stop-color="#81a85e"/><stop offset="1" stop-color="#c3d58c"/></linearGradient>
+          <linearGradient id="potClay" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#a66e4e"/><stop offset=".3" stop-color="#d5a17a"/><stop offset=".72" stop-color="#c38a65"/><stop offset="1" stop-color="#986247"/></linearGradient>
+          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65533a"/><stop offset="1" stop-color="#39372a"/></linearGradient>
+          <radialGradient id="lightHalo"><stop stop-color="#fffef2" stop-opacity=".8"/><stop offset="1" stop-color="#fffef2" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="ground" cx="260" cy="690" rx="155" ry="24" fill="#829777" opacity=".22"/>
+        <ellipse cx="260" cy="365" rx="230" ry="260" fill="url(#lightHalo)" opacity=".7"/>
+        <g class="canopy" id="canopy">
+          <g class="stems">
+            <path d="M258 585 C218 505 174 433 119 355 C85 307 59 274 42 234"/>
+            <path d="M260 585 C306 502 348 425 402 348 C437 297 465 257 482 217"/>
+            <path d="M259 583 C244 478 237 386 221 293 C211 236 196 192 177 151"/>
+            <path d="M262 583 C281 480 291 391 304 303 C312 244 314 195 303 144"/>
+            <path class="thin" d="M255 567 C197 517 147 469 100 414"/>
+            <path class="thin" d="M265 562 C327 512 378 459 425 405"/>
+            <path class="thin" d="M257 548 C224 474 210 411 191 346"/>
+          </g>
+          <g id="leafLayer"></g>
+          <g class="new-leaf" id="newLeaf">
+            <path d="M260 274 C228 244 235 205 260 186 C286 206 294 244 260 274Z" fill="url(#leafC)" stroke="#47764a" stroke-width="1.2"/>
+            <path d="M260 188 Q260 231 260 273" fill="none" stroke="#d1dfa9" stroke-width="1.3"/>
+          </g>
+        </g>
+        <g class="pot-group">
+          <path d="M154 574 L366 574 L341 708 Q260 735 179 708Z" fill="url(#potClay)" stroke="#a16c4c" stroke-width="1.3"/>
+          <ellipse cx="260" cy="575" rx="108" ry="21" fill="#9f6849"/>
+          <ellipse cx="260" cy="568" rx="99" ry="15" fill="url(#soil)"/>
+          <path d="M176 592 Q260 612 344 592" fill="none" stroke="#f1cfac" stroke-width="3" opacity=".48"/>
+          <path d="M185 683 Q260 705 335 683" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".36"/>
+          <path d="M197 713 Q260 728 323 713" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".22"/>
+          <g class="pot-face" aria-label="Oliver's subtle face">
+            <ellipse class="eye" cx="232" cy="641" rx="4" ry="5.1"/>
+            <ellipse class="eye" cx="288" cy="641" rx="4" ry="5.1"/>
+            <path class="smile" d="M240 658 Q260 673 280 658"/>
+            <circle class="blush" cx="216" cy="653" r="7"/>
+            <circle class="blush" cx="304" cy="653" r="7"/>
+          </g>
+        </g>
+        <g id="effects"></g>
+      </svg>
     </div>
-    <div class="layer-content" id="layerContent"><strong>Let's check my soil.</strong><br>Feel the top 2–3 cm of soil. If it feels dry, give me a thorough drink and let the excess water drain away. If it's still damp, let's wait a little.</div>
-    <p class="layer-note">Touch Oliver's pot any time to open this little space.</p>
-  </div>
-</section>
+    <div class="touch-hint" id="touchHint"><span class="dot"></span>Touch a leaf. See what happens.</div>
+    <div class="bubble" id="bubble" role="status"></div>
+    <nav class="quick-actions" id="quickActions" aria-label="Oliver's quick actions">
+      <button class="quick-action" data-open="care" data-label="Care" aria-label="Care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></button>
+      <button class="quick-action" data-open="growth" data-label="Growth" aria-label="Growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21v-9"/><path d="M12 13C5 13 3 8 4 4c5 0 9 2 8 9Z"/><path d="M12 17c0-6 4-9 9-9 1 5-2 9-9 9Z"/></svg></button>
+      <button class="quick-action" data-open="memories" data-label="Memories" aria-label="Memories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.6c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/></svg></button>
+      <button class="quick-action" data-open="more" data-label="More" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+    </nav>
+  </section>
 </main>
+<div class="sheet-backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <div><div class="kicker">IQ Plants · Oliver</div><h2 id="sheetTitle">A little care goes a long way</h2><p class="sheet-intro" id="sheetIntro">Let's keep your plant happy, one small moment at a time.</p></div>
+    <button class="close" id="closeSheet" aria-label="Close">×</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="care">Care</button>
+    <button class="tab" data-tab="growth">Growth</button>
+    <button class="tab" data-tab="memories">Memories</button>
+    <button class="tab" data-tab="talk">Talk</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+  <div class="panel" id="panel"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
 <script>
 (()=> {
-  const surface=document.getElementById('touchSurface');
-  const svg=document.getElementById('plant');
-  const scene=document.querySelector('.experience');
-  const leaves=[...svg.querySelectorAll('.leaf')];
-  const effects=document.getElementById('effects');
-  const layer=document.getElementById('companionLayer');
-  const layerTitle=document.getElementById('layerTitle');
-  const layerIntro=document.getElementById('layerIntro');
-  const layerContent=document.getElementById('layerContent');
-  const ns='http://www.w3.org/2000/svg';
-  const panels={
-    care:{title:"Let's keep me happy",intro:"Small check-ins help me thrive. Don't water by calendar.",html:"<strong>What would you like to do together?</strong><div class='action-grid'><button class='plant-action' data-action='soil'>🪴 Check my soil<span>Is the top soil dry?</span></button><button class='plant-action' data-action='water'>💧 I watered Oliver<span>Log today's watering</span></button><button class='plant-action' data-action='light'>☀️ Check my light<span>Find my happy spot</span></button><button class='plant-action' data-action='leaf'>🌱 I see a new leaf!<span>Record real growth</span></button></div><div class='action-feedback' id='actionFeedback'>Touch an action and I'll respond.</div><p><strong>My happy place:</strong> bright, indirect light. Avoid harsh afternoon sun.</p><p><strong>Pet note:</strong> Golden Pothos can be harmful if chewed by cats or dogs. Keep me out of their reach.</p>"},
-    journal:{title:"Look how we're growing",intro:"Oliver grows on screen as your real plant grows.",html:"<strong id='growthStageLabel'>My first little days</strong><div class='growth-meter'><i id='growthProgress'></i></div><p id='growthSummary'>A little starter plant. Each time you spot and record a real new leaf, I'll grow a little too.</p><div class='action-grid'><button class='plant-action' data-action='leaf'>🌱 Record a new leaf<span>Grow Oliver's appearance</span></button><button class='plant-action' data-action='photo'>📷 Add a photo<span>Keep a growth memory</span></button></div><div class='action-feedback' id='actionFeedback'>Growth is based on your real-life observations, not watering taps.</div><p class='layer-note'>This preview saves progress on this device only. Secure photo storage and syncing will be added with owner accounts.</p>"},
-    story:{title:"Every plant has a story",intro:"A gift that keeps growing.",html:"<strong>Oliver was chosen to bring a little calm and joy into your space.</strong><br>Leave a note for the person who received me, or keep the message that came with your plant close by.<p class='layer-note'>Personal gift messages will be linked to each plant's unique NFC identity.</p>"},
-    chat:{title:"What's on your mind?",intro:"Talk to Oliver. No gardening jargon required.",html:"<strong>Ask me about my leaves, light, or watering.</strong><br><textarea id='chatQuestion' placeholder='e.g. Why are one of my leaves turning yellow?'></textarea><p class='layer-note'>Oliver's AI conversation will be connected through a secure server layer. This preview doesn't send or store your message yet.</p>"}
-  };
-  const storeKey='iqplants-oliver-demo-v1';
-  let plantState={growth:0,lastWatered:null,soil:null};
-  try{plantState={...plantState,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(_){}
-  const growthNames=['My first little days','A few new leaves','Growing with confidence','A lovely leafy friend','Full and flourishing','A lush little companion'];
-  function saveState(){try{localStorage.setItem(storeKey,JSON.stringify(plantState))}catch(_){}}
-  function applyGrowth(){
-    const stage=Math.min(5,plantState.growth||0);
-    svg.style.setProperty('--growth-scale',(.43+stage*.085).toFixed(3));
-    svg.style.setProperty('--growth-progress',Math.min(100,8+stage*18)+'%');
-    const label=document.getElementById('growthStageLabel');if(label)label.textContent=growthNames[stage];
-    const progress=document.getElementById('growthProgress');if(progress)progress.style.width=Math.min(100,8+stage*18)+'%';
-    const summary=document.getElementById('growthSummary');if(summary)summary.textContent=stage===0?'A little starter plant. Each time you spot and record a real new leaf, I will grow a little too.':'You have recorded '+stage+' growth milestones. Oliver is looking a little fuller!';
+  const $=s=>document.querySelector(s);
+  const $$=s=>[...document.querySelectorAll(s)];
+  const stage=$('#plantStage'), leafLayer=$('#leafLayer'), sheet=$('#sheet'), backdrop=$('#backdrop'), panel=$('#panel'), bubble=$('#bubble'), quick=$('#quickActions');
+  const storageKey='iqplants-oliver-v1';
+  const baseLeaves=[
+    [119,355,'M119 355 C55 366 16 321 29 257 C38 212 70 184 101 174 C154 213 168 293 119 355Z','leafA',-1.2],
+    [402,348,'M402 348 C466 358 507 316 492 252 C482 207 451 181 420 171 C368 209 354 288 402 348Z','leafB',-2.2],
+    [221,293,'M221 293 C165 285 141 232 164 177 C181 137 214 116 245 111 C286 164 282 245 221 293Z','leafC',-.5],
+    [304,303,'M304 303 C361 290 384 235 360 180 C342 140 309 117 278 113 C238 168 243 249 304 303Z','leafA',-3],
+    [174,438,'M174 438 C112 441 75 402 84 350 C91 308 123 279 153 269 C204 314 215 389 174 438Z','leafB',-1.7],
+    [347,438,'M347 438 C409 441 446 401 437 349 C430 307 398 279 368 269 C317 314 306 389 347 438Z','leafC',-2.8],
+    [103,474,'M103 474 C49 469 21 432 34 387 C45 351 73 331 100 326 C139 367 145 433 103 474Z','leafA',-.8],
+    [417,474,'M417 474 C471 469 499 432 486 387 C475 351 447 331 420 326 C381 367 375 433 417 474Z','leafB',-2.5],
+    [192,521,'M192 521 C140 511 116 472 132 429 C146 394 175 376 202 378 C233 423 235 489 192 521Z','leafC',-3.4],
+    [328,521,'M328 521 C380 511 404 472 388 429 C374 394 345 376 318 378 C287 423 285 489 328 521Z','leafA',-1.1]
+  ];
+  const extraLeaves=[
+    [145,315,'M145 315 C100 315 77 281 89 242 C98 211 122 193 145 191 C178 228 178 282 145 315Z','leafC',-2],
+    [373,308,'M373 308 C418 311 441 278 430 239 C421 207 398 190 375 187 C342 224 340 278 373 308Z','leafA',-1.5],
+    [226,390,'M226 390 C182 388 161 355 174 319 C185 291 207 276 230 275 C257 309 258 363 226 390Z','leafB',-2.5],
+    [298,390,'M298 390 C342 388 363 355 350 319 C339 291 317 276 294 275 C267 309 266 363 298 390Z','leafC',-.7],
+    [148,525,'M148 525 C108 516 93 485 109 454 C122 429 144 418 164 420 C188 450 181 500 148 525Z','leafA',-2.8],
+    [372,525,'M372 525 C412 516 427 485 411 454 C398 429 376 418 356 420 C332 450 339 500 372 525Z','leafB',-1.3],
+    [241,222,'M241 222 C209 202 213 168 236 151 C260 168 271 199 241 222Z','leafA',-1.8],
+    [280,223,'M280 223 C312 202 308 168 285 151 C261 168 250 199 280 223Z','leafC',-2.2]
+  ];
+  let state={stage:1,wateredAt:null,soil:null,memories:[],name:'Oliver',sound:false,visits:0,lastVisit:null,giftMessage:'',greetingSeen:false};
+  try{state={...state,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch(e){}
+  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}};
+  const dateLabel=iso=>iso?new Date(iso).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Not recorded yet';
+  const stageNames=['Little Oliver','Finding his feet','Growing happily','Flourishing','Grown up'];
+  const stageCopy=['A little starter plant.','A few more leaves are finding their way.','Your plant is filling out.','Longer vines and a fuller canopy.','A lush, established companion.'];
+  function makeLeaf(item,index){
+    const [x,y,d,fill,delay]=item;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','leaf');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Touch leaf '+(index+1));g.dataset.leaf=index;
+    g.style.setProperty('--delay',delay+'s');g.style.setProperty('--dur',(5.2+(index%4)*.48)+'s');
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);path.setAttribute('fill','url(#'+fill+')');g.append(path);
+    const vein=document.createElementNS('http://www.w3.org/2000/svg','path');vein.setAttribute('class','vein');vein.setAttribute('d','M'+x+' '+(y-150)+' Q'+(x-3)+' '+(y-65)+' '+x+' '+y);g.append(vein);
+    const secondary=document.createElementNS('http://www.w3.org/2000/svg','path');secondary.setAttribute('class','secondary');secondary.setAttribute('d',`M${x} ${y-75} q-22 -13 -37 -29 M${x} ${y-48} q22 -14 37 -30`);g.append(secondary);
+    g.addEventListener('click',()=>touchLeaf(g));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touchLeaf(g)}});
+    return g;
   }
-  function feedback(message){const box=document.getElementById('actionFeedback');if(box)box.textContent=message;}
-  function doAction(action){
-    if(action==='soil'){const box=document.getElementById('actionFeedback');if(box)box.innerHTML='Feel the top 2–3 cm: <button class="plant-action" data-action="dry">Dry — water me</button> <button class="plant-action" data-action="damp">Still damp — wait</button>';}
-    else if(action==='dry'){plantState.soil='dry';saveState();feedback('Good check! Give me a thorough drink, then let excess water drain away.');}
-    else if(action==='damp'){plantState.soil='damp';saveState();feedback('Thanks for checking. No watering needed right now — let us check again later.');}
-    else if(action==='water'){plantState.lastWatered=new Date().toISOString();saveState();feedback('Watering logged. A watering log does not make me grow instantly — steady care over time does.');}
-    else if(action==='light'){feedback('I like bright, indirect light. Turn my pot a little every week or two so all my leaves get a chance at the light.');}
-    else if(action==='leaf'){if(plantState.growth<5)plantState.growth++;saveState();applyGrowth();feedback('A new leaf! I have grown a little on screen to celebrate your real-life update.');pollen(260,250,12);gust();}
-    else if(action==='photo'){feedback('Photo memories will be enabled with secure owner accounts and private photo storage.');}
+  function renderPlant(){
+    leafLayer.innerHTML='';
+    const count=10+Math.max(0,state.stage-1)*2;
+    const all=[...baseLeaves,...extraLeaves];
+    all.slice(0,count).forEach((leaf,i)=>leafLayer.append(makeLeaf(leaf,i)));
+    $('#canopy').style.transform='scale('+(1+(state.stage-1)*.035)+')';
+    $('#newLeaf').style.opacity=state.stage>=2?'1':'.88';
   }
-  layerContent.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)doAction(b.dataset.action)});
-  function openLayer(tab='care'){const p=panels[tab];layerTitle.textContent=p.title;layerIntro.textContent=p.intro;layerContent.innerHTML=p.html;document.querySelectorAll('.layer-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));layer.classList.add('open');applyGrowth();}
-  applyGrowth();
-  document.getElementById('closeLayer').addEventListener('click',()=>layer.classList.remove('open'));
-  document.querySelectorAll('.layer-tab').forEach(b=>b.addEventListener('click',()=>openLayer(b.dataset.tab)));
-  let pointer=null, holdTimer=null, longPressed=false, lastReact=0, windTimer=null;
-  const pointAt=(e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
-  const centerOf=(el)=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2}};
-  function nearestLeaf(x,y){
-    let best=leaves[0],score=Infinity;
-    for(const leaf of leaves){const b=leaf.getBBox();const dx=Math.max(b.x-x,0,x-(b.x+b.width));const dy=Math.max(b.y-y,0,y-(b.y+b.height));const outside=Math.hypot(dx,dy);const c=centerOf(leaf);const d=outside===0?Math.hypot((c.x-x)*.32,(c.y-y)*.32):outside+Math.hypot(c.x-x,c.y-y)*.025;if(d<score){score=d;best=leaf}}
-    return best;
+  function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+  let bubbleTimer;
+  function say(message){bubble.textContent=message;bubble.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),2600)}
+  function playTone(freq=540,duration=.08){if(!state.sound)return;try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;osc.type='sine';gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02);osc.onended=()=>ctx.close()}catch(e){}}
+  function touchLeaf(el){el.classList.remove('touched');void el.offsetWidth;el.classList.add('touched');setTimeout(()=>el.classList.remove('touched'),800);say(['That tickles a little.','A little hello from me.','I like the sunshine here.'][Math.floor(Math.random()*3)]);playTone(620,.06)}
+  function openQuick(){quick.classList.add('visible');$('#touchHint').style.opacity='0';}
+  function openSheet(tab='care'){quick.classList.remove('visible');backdrop.classList.add('open');sheet.classList.add('open');document.body.style.overflow='hidden';renderTab(tab)}
+  function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');document.body.style.overflow='';}
+  function setActiveTab(tab){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+  function renderTab(tab){
+    setActiveTab(tab);
+    const titles={care:'A little care goes a long way',growth:'Look how we’re growing',memories:'Our little memories',talk:'A moment with Oliver',settings:'Make this little world yours'};
+    const intros={care:'Small check-ins help me thrive. No watering by calendar.',growth:'My digital leaves change as your real plant grows.',memories:'The little moments worth keeping.',talk:'A few words, whenever you feel like it.',settings:'A few gentle preferences for our time together.'};
+    $('#sheetTitle').textContent=titles[tab];$('#sheetIntro').textContent=intros[tab];
+    if(tab==='care')renderCare();if(tab==='growth')renderGrowth();if(tab==='memories')renderMemories();if(tab==='talk')renderTalk();if(tab==='settings')renderSettings();
   }
-  function bend(leaf,x,y,force=1){
-    if(!leaf)return;
-    const c=centerOf(leaf),b=leaf.getBBox();
-    const side=x<c.x?1:-1;
-    const distance=Math.min(1,Math.max(.25,Math.hypot(x-c.x,y-c.y)/Math.max(b.width,b.height)));
-    const angle=side*(13+distance*17)*force;
-    leaf.classList.add('touched');
-    leaf.getAnimations().forEach(a=>a.cancel());
-    const anim=leaf.animate([
-      {transform:'rotate(0deg) scale(1,1)'},
-      {transform:`rotate(${angle}deg) scale(1.035,.97)`,offset:.22},
-      {transform:`rotate(${-angle*.38}deg) scale(.99,1.015)`,offset:.58},
-      {transform:'rotate(0deg) scale(1,1)'}
-    ],{duration:920,easing:'cubic-bezier(.18,.72,.25,1)'});
-    anim.onfinish=()=>leaf.classList.remove('touched');
+  function renderCare(){
+    panel.innerHTML=`<strong>What shall we do together?</strong>
+      <div class="action-list">
+        <button class="action-card" data-action="soil"><span class="icon">🪴</span><b>Check my soil</b><small>See if the top layer is dry</small></button>
+        <button class="action-card" data-action="water"><span class="icon">💧</span><b>I watered Oliver</b><small>Record a watering moment</small></button>
+        <button class="action-card" data-action="light"><span class="icon">☀️</span><b>Check my light</b><small>Find my happy place</small></button>
+        <button class="action-card" data-action="leaf"><span class="icon">🌱</span><b>I see a new leaf</b><small>Save a growth milestone</small></button>
+      </div>
+      <div class="feedback" id="careFeedback">Touch an action and I'll guide you.</div>
+      <p><strong>My happy place:</strong> Bright, indirect light. Keep me away from harsh afternoon sun.</p>
+      <p><strong>Watering:</strong> Feel the top 2–3 cm of soil. If dry, water thoroughly and let excess drain. If damp, wait and check again later.</p>
+      <p><strong>Pet safety:</strong> Golden Pothos can be harmful if chewed or ingested by cats or dogs. Keep me out of their reach.</p>
+      <p class="disclaimer">Care guidance is general. Check your plant's actual soil and growing conditions before watering.</p>`;
   }
-  function ripple(x,y){
-    const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','8');c.setAttribute('class','ripple active');effects.appendChild(c);setTimeout(()=>c.remove(),900);
+  function renderGrowth(){
+    const pct=state.stage*20;
+    panel.innerHTML=`<div class="row" style="justify-content:space-between"><strong>${stageNames[state.stage-1]}</strong><span>${state.stage} of 5</span></div><div class="progress"><span style="width:${pct}%"></span></div><p>${stageCopy[state.stage-1]}</p><p>Tell me when you notice real growth. I'll gradually grow on screen too — the pot stays the same while my leaves and vines become fuller.</p><div class="action-list"><button class="action-card" data-action="leaf"><span class="icon">🌱</span><b>Record a new leaf</b><small>Confirm a real milestone</small></button><button class="action-card" data-action="photo"><span class="icon">📷</span><b>Add a growth photo</b><small>Keep a visual memory</small></button></div><div class="feedback">Growth is based on your observations and photos, not on how often you water me.</div><p class="disclaimer">Prototype note: growth progress is currently saved only in this browser on this device.</p>`;
   }
-  function pollen(x,y,count=7){
-    for(let i=0;i<count;i++){
-      const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x+(Math.random()-.5)*20);c.setAttribute('cy',y+(Math.random()-.5)*18);c.setAttribute('r',String(1.5+Math.random()*2.3));c.setAttribute('class','pollen fly');c.style.setProperty('--dx',(Math.random()-.5)*125+'px');c.style.setProperty('--dy',(-24-Math.random()*85)+'px');effects.appendChild(c);setTimeout(()=>c.remove(),1650);
-    }
+  function renderMemories(){
+    const gift=state.giftMessage?'<div class="feedback"><strong>A message kept close</strong><br>'+escapeHtml(state.giftMessage)+'</div>':'';
+    const items=state.memories.slice().reverse().map(m=>'<div class="memory-item"><div class="memory-thumb">'+(m.photo?'<img src="'+m.photo+'" alt="Growth memory">':'🌱')+'</div><div><b>'+escapeHtml(m.title)+'</b><small>'+dateLabel(m.date)+'</small><div>'+escapeHtml(m.note||'A little moment in Oliver’s story.')+'</div></div></div>').join('');
+    panel.innerHTML=gift+'<div class="row" style="justify-content:space-between"><strong>Things worth remembering</strong><button class="secondary" data-action="add-note">Add a note</button></div>'+ (items||'<div class="feedback">Your story with Oliver starts here. Add a photo, a note or a new-leaf moment.</div>')+'<p class="disclaimer">These memories are currently stored locally in this prototype. Private cloud storage will be added with owner accounts.</p>';
   }
-  function gust(){
-    scene.classList.add('gust');clearTimeout(windTimer);windTimer=setTimeout(()=>scene.classList.remove('gust'),1900);
+  function renderTalk(){
+    panel.innerHTML='<strong>What would you like to know?</strong><div class="action-list"><button class="action-card" data-chat="care"><span class="icon">🌿</span><b>How do I care for you?</b><small>Oliver’s care basics</small></button><button class="action-card" data-chat="growth"><span class="icon">🌱</span><b>How are you growing?</b><small>About growth stages</small></button><button class="action-card" data-chat="hello"><span class="icon">👋</span><b>Just saying hello</b><small>A little greeting</small></button><button class="action-card" data-chat="pets"><span class="icon">🐾</span><b>Are you pet-friendly?</b><small>Important safety note</small></button></div><div class="feedback" id="talkReply">I’m here when you need me. For now, I know my own species and care guide — no made-up plant-health diagnoses.</div>';
   }
-  function respond(e){
-    const p=pointAt(e),leaf=nearestLeaf(p.x,p.y);
-    // The pot is Oliver's doorway into the deeper companion layers.
-    if(p.y>545 && p.x>155 && p.x<365){openLayer('care');}
-    bend(leaf,p.x,p.y);ripple(p.x,p.y);pollen(p.x,p.y,6);gust();
-    surface.animate([{transform:'scale(1)'},{transform:'scale(1.009)'},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
-    lastReact=Date.now();
+  function renderSettings(){
+    panel.innerHTML='<label for="plantName"><strong>What would you like to call me?</strong></label><input class="field" id="plantName" maxlength="24" value="'+escapeHtml(state.name)+'"><label for="giftNote"><strong>A gift message or little story</strong></label><textarea class="field" id="giftNote" maxlength="500" placeholder="A little message to keep...">'+escapeHtml(state.giftMessage)+'</textarea><div class="row"><button class="primary" data-action="save-settings">Save my little world</button><button class="secondary" data-action="reset-demo">Reset preview</button></div><p class="disclaimer">This preview stores settings in this browser only. Owner verification and secure account syncing are not connected yet.</p>';
   }
-  surface.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'&&e.button!==0)return;
-    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};longPressed=false;
-    try{surface.setPointerCapture(e.pointerId)}catch(_){}
-    holdTimer=setTimeout(()=>{
-      if(!pointer||pointer.moved)return;
-      longPressed=true;const p=pointAt(e);gust();pollen(p.x,p.y,16);
-      leaves.forEach((leaf,i)=>setTimeout(()=>{const c=centerOf(leaf);bend(leaf,c.x+(i%2?15:-15),c.y,1.12)},i*58));
-    },480);
-  });
-  surface.addEventListener('pointermove',e=>{
-    if(!pointer||pointer.id!==e.pointerId)return;
-    const moved=Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y);
-    if(moved>9){pointer.moved=true;clearTimeout(holdTimer)}
-    if(pointer.moved){
-      const p=pointAt(e),leaf=nearestLeaf(p.x,p.y);
-      bend(leaf,p.x,p.y,.72);pointer.x=e.clientX;pointer.y=e.clientY;
-    }
-  });
-  surface.addEventListener('pointerup',e=>{
-    clearTimeout(holdTimer);
-    if(pointer&&pointer.id===e.pointerId&&!pointer.moved&&!longPressed)respond(e);
-    pointer=null;
-  });
-  surface.addEventListener('pointercancel',()=>{clearTimeout(holdTimer);pointer=null});
-  surface.addEventListener('click',e=>{if(Date.now()-lastReact>500)respond(e)});
-  // A gentle breeze passes through the plant occasionally, rather than looping mechanically.
-  const breeze=()=>{if(document.hidden)return;gust();};
-  setInterval(breeze,11500);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){scene.classList.remove('gust');clearTimeout(holdTimer)}});
+  function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function feedback(message){const el=$('#careFeedback');if(el)el.textContent=message}
+  function handleAction(action){
+    if(action==='soil'){panel.innerHTML='<strong>How does the top of my soil feel?</strong><p>Check the top 2–3 cm with your finger.</p><div class="row"><button class="primary" data-action="soil-dry">It feels dry</button><button class="secondary" data-action="soil-damp">Still damp</button></div><div class="feedback">A quick soil check is better than watering by schedule.</div>';return}
+    if(action==='soil-dry'){state.soil='dry';save();panel.innerHTML='<div class="feedback"><strong>Thanks for checking.</strong><br>If the top layer is dry, give me a thorough drink and let the excess water drain away. Avoid leaving water in my saucer.</div><button class="primary" data-action="water">I've watered Oliver</button><button class="secondary" data-action="care-back">Back to care</button>';return}
+    if(action==='soil-damp'){state.soil='damp';save();panel.innerHTML='<div class="feedback"><strong>Good to know.</strong><br>If my soil is still damp, let's wait. Check again later rather than watering me now.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
+    if(action==='water'){state.wateredAt=new Date().toISOString();save();say('That felt refreshing. Thank you.');playTone(500,.1);panel.innerHTML='<div class="feedback"><strong>Watering recorded.</strong><br>Thank you for looking after me. My last watering was recorded as '+dateLabel(state.wateredAt)+'. Let the soil guide the next one.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
+    if(action==='light'){panel.innerHTML='<strong>My happy place</strong><p>Bright, indirect light is usually best for Golden Pothos. A spot near a bright window, out of harsh direct afternoon sun, is a good starting point.</p><div class="feedback">If my leaves are getting scorched or growth is very stretched, reassess the light and the room conditions.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
+    if(action==='leaf'){if(state.stage<5)state.stage++;const memory={title:'A new leaf appeared',date:new Date().toISOString(),note:'A growth milestone you spotted.'};state.memories.push(memory);save();renderPlant();say('Look what I’ve grown!');playTone(690,.12);renderTab('growth');toast('A new growth moment saved');return}
+    if(action==='photo'){ $('#photoInput').click();return}
+    if(action==='add-note'){panel.innerHTML='<strong>Add a little memory</strong><input class="field" id="noteTitle" maxlength="50" placeholder="Give this moment a name"><textarea class="field" id="noteText" maxlength="300" placeholder="What would you like to remember?"></textarea><button class="primary" data-action="save-note">Save memory</button>';return}
+    if(action==='save-note'){const title=$('#noteTitle')?.value.trim()||'A little memory';const note=$('#noteText')?.value.trim()||'';state.memories.push({title,note,date:new Date().toISOString()});save();renderTab('memories');toast('Memory saved');return}
+    if(action==='save-settings'){state.name=$('#plantName').value.trim()||'Oliver';state.giftMessage=$('#giftNote').value.trim();save();$('#greeting').textContent='Hello, I’m '+state.name+'.';toast('Your little world is saved');return}
+    if(action==='reset-demo'){if(confirm('Reset Oliver’s local preview data on this device?')){localStorage.removeItem(storageKey);location.reload()}return}
+    if(action==='care-back'){renderTab('care');return}
+  }
+  function handleChat(topic){const replies={care:'I’m a Golden Pothos. I like bright, indirect light. Check the top 2–3 cm of soil and water when it has dried sufficiently, letting extra water drain away.',growth:'My digital growth changes when you confirm a real new leaf or save a growth observation. My pot stays the same size while my leaves and vines become fuller.',hello:'Hello again. It’s nice to have you here. Want to see how my leaves are doing?',pets:'I’m not pet-safe to chew. Golden Pothos can be harmful to cats and dogs if ingested, so please keep me somewhere they cannot nibble.'};$('#talkReply').textContent=replies[topic]||'Hello from Oliver.'}
+  stage.addEventListener('click',e=>{if(e.target.closest('.leaf'))return;openQuick();say('You found my little world.');});
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('.leaf'))return;});
+  $('#plantStage').addEventListener('dblclick',()=>{openQuick();openSheet('care')});
+  $$('.quick-action').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.open==='more'?'settings':b.dataset.open)));
+  $$('.tab').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.tab)));
+  $('#closeSheet').addEventListener('click',closeSheet);backdrop.addEventListener('click',closeSheet);
+  panel.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a){handleAction(a.dataset.action);return}const c=e.target.closest('[data-chat]');if(c)handleChat(c.dataset.chat)});
+  $('#soundToggle').addEventListener('click',()=>{state.sound=!state.sound;save();$('#soundToggle').setAttribute('aria-pressed',String(state.sound));$('#soundToggle span').textContent=state.sound?'Sound on':'Sound off';$('#soundToggle').setAttribute('aria-label',state.sound?'Turn gentle sounds off':'Turn gentle sounds on');toast(state.sound?'Gentle sounds enabled':'Sound turned off');if(state.sound)playTone(540,.07)});
+  $('#photoInput').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>1400000){toast('Choose a photo under 1.4 MB for this preview');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{state.memories.push({title:'A growth photo',date:new Date().toISOString(),note:'A photo from Oliver’s journey.',photo:reader.result});save();renderTab('memories');toast('Photo memory saved on this device')};reader.readAsDataURL(file);e.target.value=''});
+  let tapTimer;stage.addEventListener('pointerup',()=>{clearTimeout(tapTimer);tapTimer=setTimeout(()=>{if(!sheet.classList.contains('open')&&!quick.classList.contains('visible'))openQuick()},180)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+  state.visits=(state.visits||0)+1;const returning=state.visits>1;state.lastVisit=new Date().toISOString();save();
+  renderPlant();$('#greeting').textContent=state.name==='Oliver'?(returning?'Lovely to see you again.':'Hello, I’m Oliver.'):'Hello, I’m '+state.name+'.';$('#subGreeting').textContent=returning?'I’ve been growing while you were away.':'Your little green companion.';
+  if(state.giftMessage&&!state.greetingSeen){setTimeout(()=>say('A little message was left here for you.'),1300);state.greetingSeen=true;save()}
+  // Show a brief greeting on first visit, then return to the quiet plant-only state.
+  setTimeout(()=>{if(!quick.classList.contains('visible'))$('#touchHint').style.opacity='1'},900);
 })();
 </script>
-</body></html>
+</body>
+</html>
