@@ -46,6 +46,29 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 @media(min-width:700px){.plant-wrap{height:min(96svh,940px);width:min(70vw,650px)}}
 @media(max-height:620px){.plant-wrap{height:98svh;width:auto;max-width:100vw}}
 @media(prefers-reduced-motion:reduce){.leaf,.pot-group,.plant-ground,.bud{animation:none!important}}
+
+/* Companion layer stays hidden until Oliver's pot is touched. */
+.companion-layer{position:absolute;inset:auto 0 0;z-index:5;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.companion-layer.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.companion-card{width:min(100%,560px);margin:0 auto;background:#fffdf4f2;backdrop-filter:blur(18px);border:1px solid #ffffffb8;border-radius:26px;padding:22px;color:#344b36;box-shadow:0 16px 60px #344b3622;max-height:70svh;overflow:auto}
+.companion-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.companion-eyebrow{font:600 10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#829477}
+.companion-title{font:500 25px Georgia,serif;margin:7px 0 5px;color:#294a32}
+.companion-copy{font:400 13px/1.6 'DM Sans',sans-serif;color:#6d7968;margin:0}
+.companion-close{border:0;background:#e9eddf;color:#36543a;border-radius:50%;width:36px;height:36px;font-size:20px}
+.layer-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0 14px}
+.layer-tab{border:0;border-radius:13px;background:#edf0e6;padding:10px 4px;color:#60745c;font:500 11px 'DM Sans',sans-serif}
+.layer-tab.active{background:#365f40;color:#fff}
+.layer-content{font:13px/1.65 'DM Sans',sans-serif;color:#53644f;min-height:88px}
+.layer-content strong{color:#36543a}
+.layer-content textarea{width:100%;min-height:74px;border:1px solid #dce4d5;border-radius:12px;padding:10px;background:#fffef9;font:13px 'DM Sans',sans-serif;color:#344b36;resize:vertical}
+.layer-note{font-size:11px;color:#87917f;margin-top:8px}
+.face{pointer-events:none}
+.face-eye{fill:#493b2e;transform-box:fill-box;transform-origin:center;animation:faceBlink 5.8s infinite}
+.face-smile{fill:none;stroke:#493b2e;stroke-width:3.2;stroke-linecap:round}
+@keyframes faceBlink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.12)}}
+@media(min-width:700px){.companion-layer{bottom:18px}.companion-card{max-height:60svh}}
+
 </style>
 </head>
 <body>
@@ -95,10 +118,34 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
 <path d="M185 677 Q260 700 335 677" class="pot-glint"/>
 <path d="M197 707 Q260 725 323 707" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".25"/>
 </g>
+<!-- Oliver's friendly face, painted directly onto the pot -->
+<g class="face" aria-hidden="true">
+  <ellipse class="face-eye" cx="231" cy="631" rx="4.2" ry="5.4"/>
+  <ellipse class="face-eye" cx="289" cy="631" rx="4.2" ry="5.4"/>
+  <path class="face-smile" d="M239 648 Q260 666 281 648"/>
+  <circle cx="216" cy="644" r="7" fill="#d98f78" opacity=".22"/>
+  <circle cx="304" cy="644" r="7" fill="#d98f78" opacity=".22"/>
+</g>
 <!-- Soft interaction ripples, positioned dynamically -->
 <g id="effects"></g>
 </svg>
 </div>
+<section class="companion-layer" id="companionLayer" aria-live="polite" aria-label="Oliver's companion features">
+  <div class="companion-card">
+    <div class="companion-top">
+      <div><div class="companion-eyebrow">IQ Plants · Oliver</div><h1 class="companion-title" id="layerTitle">Hey, I'm Oliver!</h1><p class="companion-copy" id="layerIntro">A little green friend, growing right alongside you.</p></div>
+      <button class="companion-close" id="closeLayer" aria-label="Close">×</button>
+    </div>
+    <div class="layer-tabs" role="tablist" aria-label="Plant companion features">
+      <button class="layer-tab active" data-tab="care" role="tab">Care</button>
+      <button class="layer-tab" data-tab="journal" role="tab">Growth</button>
+      <button class="layer-tab" data-tab="story" role="tab">Story</button>
+      <button class="layer-tab" data-tab="chat" role="tab">Chat</button>
+    </div>
+    <div class="layer-content" id="layerContent"><strong>Let's check my soil.</strong><br>Feel the top 2–3 cm of soil. If it feels dry, give me a thorough drink and let the excess water drain away. If it's still damp, let's wait a little.</div>
+    <p class="layer-note">Touch Oliver's pot any time to open this little space.</p>
+  </div>
+</section>
 </main>
 <script>
 (()=> {
@@ -107,7 +154,20 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
   const scene=document.querySelector('.experience');
   const leaves=[...svg.querySelectorAll('.leaf')];
   const effects=document.getElementById('effects');
+  const layer=document.getElementById('companionLayer');
+  const layerTitle=document.getElementById('layerTitle');
+  const layerIntro=document.getElementById('layerIntro');
+  const layerContent=document.getElementById('layerContent');
   const ns='http://www.w3.org/2000/svg';
+  const panels={
+    care:{title:"Let's keep me happy",intro:"A tiny check-in for your Golden Pothos.",html:"<strong>First, let's check my soil.</strong><br>Feel the top 2–3 cm. If it feels dry, water thoroughly and let excess water drain. If it still feels damp, wait and check again in a few days.<p><strong>My happy place:</strong> bright, indirect light. Keep me away from harsh afternoon sun and cold drafts.</p><p><strong>Pet note:</strong> Golden Pothos can be harmful if chewed by cats or dogs. Keep me out of their reach.</p>"},
+    journal:{title:"Look how we're growing",intro:"Your little timeline of moments together.",html:"<strong>Your growth journal is ready for its first memory.</strong><br>In the connected version, you'll be able to add photos and notes here and watch our story grow over time.<p class='layer-note'>Photo uploads and private syncing will be connected when the secure owner account layer is added.</p>"},
+    story:{title:"Every plant has a story",intro:"A gift that keeps growing.",html:"<strong>Oliver was chosen to bring a little calm and joy into your space.</strong><br>Leave a note for the person who received me, or keep the message that came with your plant close by.<p class='layer-note'>Personal gift messages will be linked to each plant's unique NFC identity.</p>"},
+    chat:{title:"What's on your mind?",intro:"Talk to Oliver. No gardening jargon required.",html:"<strong>Ask me about my leaves, light, or watering.</strong><br><textarea id='chatQuestion' placeholder='e.g. Why are one of my leaves turning yellow?'></textarea><p class='layer-note'>Oliver's AI conversation will be connected through a secure server layer. This preview doesn't send or store your message yet.</p>"}
+  };
+  function openLayer(tab='care'){const p=panels[tab];layerTitle.textContent=p.title;layerIntro.textContent=p.intro;layerContent.innerHTML=p.html;document.querySelectorAll('.layer-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));layer.classList.add('open');}
+  document.getElementById('closeLayer').addEventListener('click',()=>layer.classList.remove('open'));
+  document.querySelectorAll('.layer-tab').forEach(b=>b.addEventListener('click',()=>openLayer(b.dataset.tab)));
   let pointer=null, holdTimer=null, longPressed=false, lastReact=0, windTimer=null;
   const pointAt=(e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
   const centerOf=(el)=>{const b=el.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2}};
@@ -145,6 +205,8 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
   }
   function respond(e){
     const p=pointAt(e),leaf=nearestLeaf(p.x,p.y);
+    // The pot is Oliver's doorway into the deeper companion layers.
+    if(p.y>545 && p.x>155 && p.x<365){openLayer('care');}
     bend(leaf,p.x,p.y);ripple(p.x,p.y);pollen(p.x,p.y,6);gust();
     surface.animate([{transform:'scale(1)'},{transform:'scale(1.009)'},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
     lastReact=Date.now();
