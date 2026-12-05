@@ -196,6 +196,7 @@ body{overscroll-behavior:none;touch-action:pan-x pan-y}
   }
   layerContent.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)doAction(b.dataset.action)});
   function openLayer(tab='care'){const p=panels[tab];layerTitle.textContent=p.title;layerIntro.textContent=p.intro;layerContent.innerHTML=p.html;document.querySelectorAll('.layer-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));layer.classList.add('open');applyGrowth();}
+  applyGrowth();
   document.getElementById('closeLayer').addEventListener('click',()=>layer.classList.remove('open'));
   document.querySelectorAll('.layer-tab').forEach(b=>b.addEventListener('click',()=>openLayer(b.dataset.tab)));
   let pointer=null, holdTimer=null, longPressed=false, lastReact=0, windTimer=null;
