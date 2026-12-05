@@ -2,331 +2,169 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f0e6">
-<meta name="description" content="Meet your IQ Plants companion. A little green world that grows with you.">
-<title>Oliver · IQ Plants Companion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e7">
+<meta name="description" content="Meet Oliver, your living IQ Plants companion.">
+<title>Oliver · IQ Plants</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-:root{color-scheme:light;--ivory:#f4f0e6;--ivory-deep:#ece7da;--sage:#78876a;--sage-pale:#e6eadf;--leaf:#365b3c;--leaf-dark:#24432f;--ink:#354435;--muted:#7b8575;--terra:#b87955;--card:#fbfaf5;--line:#e3e5d9;--shadow:0 18px 55px #344b3615}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif}
-body{min-height:100svh;overflow-x:hidden}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #78916c;outline-offset:3px}
-.app{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#e9ecdf 0%,#f0eee4 45%,var(--ivory) 78%);isolation:isolate}
-.app:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 88%,#cbd6bd40,transparent 42%),linear-gradient(120deg,#fff8 0%,transparent 42%);z-index:-1}
-.topbar{height:68px;padding:calc(14px + env(safe-area-inset-top)) 22px 10px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
-.brand{font-size:11px;letter-spacing:.2em;font-weight:700;color:#66765b}
-.brand span{font-weight:400;letter-spacing:.12em;color:#9a9e8e;margin-left:7px}
-.sound-toggle{border:1px solid #dfe3d5;background:#f8f7f0c9;color:#65765d;border-radius:999px;padding:8px 11px;display:flex;align-items:center;gap:7px;font-size:11px}
-.sound-toggle svg{width:15px;height:15px}
-.scene{min-height:calc(100svh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 22px;position:relative}
-.hello{position:absolute;top:4.5%;text-align:center;z-index:2;pointer-events:none;transition:opacity .35s}
-.hello .eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#8a987d}
-.hello h1{font:500 clamp(29px,7vw,38px)/1.15 'Playfair Display',serif;margin:9px 0 5px;color:#344b36}
-.hello p{font-size:12px;color:#7e8877;margin:0}
-.plant-stage{width:min(100%,520px);height:min(70svh,640px);min-height:410px;display:grid;place-items:center;position:relative;margin-top:28px;touch-action:pan-y}
-.plant-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 18px #40583a17)}
-.ground{transform-origin:center;animation:groundPulse 7s ease-in-out infinite}
-.canopy{transform-origin:50% 88%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.stems{fill:none;stroke:#4b7950;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.stems .thin{stroke-width:3.1}
-.leaf{transform-box:fill-box;transform-origin:50% 92%;animation:leafIdle var(--dur,6s) ease-in-out infinite;animation-delay:var(--delay,0s);cursor:pointer;transition:filter .2s}
-.leaf path:first-child{stroke:#315f40;stroke-width:1.1;stroke-linejoin:round}
-.leaf .vein{fill:none;stroke:#c5d9a5;stroke-width:1.45;stroke-linecap:round;opacity:.62;pointer-events:none}
-.leaf .secondary{fill:none;stroke:#d0dfaF;stroke-width:.8;opacity:.38;pointer-events:none}
-.leaf:focus{outline:none;filter:brightness(1.12)}
-.leaf.touched{animation:leafTouch .72s ease-out}
-.leaf .shine{fill:#fff;opacity:0;pointer-events:none}
-.plant-stage.breeze .leaf{animation-duration:2.4s}
-.pot-group{transform-origin:50% 92%;animation:potBreath 8s ease-in-out infinite}
-.pot-face .eye{fill:#514234;transform-box:fill-box;transform-origin:center;animation:blink 6.4s infinite}
-.pot-face .smile{fill:none;stroke:#514234;stroke-width:2.8;stroke-linecap:round}
-.pot-face .blush{fill:#d98e79;opacity:.2}
-.new-leaf{transform-box:fill-box;transform-origin:50% 100%;animation:unfurl 5s ease-in-out infinite}
-@keyframes leafIdle{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(2deg)}}
-@keyframes leafTouch{0%{transform:rotate(0) scale(1)}32%{transform:rotate(10deg) scale(1.035)}68%{transform:rotate(-4deg)}100%{transform:rotate(0) scale(1)}}
-@keyframes potBreath{0%,100%{transform:rotate(-.18deg)}50%{transform:rotate(.18deg)}}
-@keyframes groundPulse{0%,100%{transform:scaleX(1);opacity:.65}50%{transform:scaleX(1.04);opacity:.9}}
-@keyframes blink{0%,43%,46%,100%{transform:scaleY(1)}44.5%{transform:scaleY(.12)}}
-@keyframes unfurl{0%,75%,100%{transform:scale(.94) rotate(-2deg)}87%{transform:scale(1.06) rotate(3deg)}}
-.touch-hint{position:absolute;bottom:4.5%;font-size:11px;color:#8b9582;letter-spacing:.025em;display:flex;align-items:center;gap:8px;transition:opacity .35s}
-.touch-hint .dot{width:5px;height:5px;border-radius:50%;background:#9baa8b;box-shadow:0 0 0 4px #9baa8b20}
-.quick-actions{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);display:flex;gap:9px;padding:8px;background:#fbfaf1e8;border:1px solid #fff;border-radius:999px;box-shadow:0 10px 35px #3d52321c;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s;z-index:4;backdrop-filter:blur(14px);white-space:nowrap}
-.quick-actions.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.quick-action{width:43px;height:43px;border:0;border-radius:50%;background:#edf0e6;color:#526b4d;display:grid;place-items:center;position:relative}
-.quick-action svg{width:19px;height:19px}
-.quick-action:active{transform:scale(.94)}
-.quick-action[data-label]:after{content:attr(data-label);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);background:#354b36;color:white;padding:5px 8px;border-radius:7px;font-size:10px;opacity:0;pointer-events:none;transition:opacity .2s}
-.quick-action:focus-visible:after{opacity:1}
-.bubble{position:absolute;z-index:5;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#fffdf6;border:1px solid #fff;border-radius:15px;padding:11px 15px;box-shadow:var(--shadow);font:500 13px 'Playfair Display',serif;color:#40583d;max-width:min(86vw,340px);text-align:center;transition:.25s}
-.bubble.show{opacity:1;transform:translate(-50%,0)}
-.sheet-backdrop{position:fixed;inset:0;background:#27372835;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}
-.sheet-backdrop.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;max-height:min(78svh,690px);overflow:auto;background:var(--card);border-radius:25px 25px 0 0;padding:12px 21px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px #2c3e2b20;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-.sheet.open{transform:translateY(0)}
-.sheet-handle{width:38px;height:4px;border-radius:99px;background:#d9dfd1;margin:0 auto 17px}
-.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#87947b;font-weight:600}
-.sheet h2{font:500 25px/1.2 'Playfair Display',serif;color:#334b35;margin:5px 0 6px}
-.sheet-intro{font-size:12px;line-height:1.55;color:#7a8574;margin:0}
-.close{border:0;background:#edf0e7;color:#5d7155;width:34px;height:34px;border-radius:50%;font-size:21px;line-height:1}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:17px 0 13px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:1px solid transparent;background:#eef0e8;color:#75816e;border-radius:999px;padding:9px 13px;font-size:11px;white-space:nowrap}
-.tab.active{background:#3d6042;color:white}
-.panel{font-size:13px;line-height:1.65;color:#5d6c58;padding-bottom:6px}
-.panel strong{color:#38543a}
-.panel p{margin:8px 0}
-.action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
-.action-card{border:1px solid #e2e7dc;background:#f5f6ef;border-radius:14px;padding:12px;text-align:left;color:#435b40;min-height:74px}
-.action-card .icon{font-size:18px;display:block;margin-bottom:6px}
-.action-card b{font-size:12px;font-weight:600;display:block}
-.action-card small{font-size:10px;color:#899482;display:block;margin-top:3px}
-.feedback{background:#edf2e8;border-radius:12px;padding:11px 12px;margin:12px 0;color:#50664b;font-size:12px;line-height:1.5}
-.progress{height:6px;border-radius:99px;background:#e5eadd;overflow:hidden;margin:11px 0 5px}
-.progress span{display:block;height:100%;background:#7d9b69;border-radius:99px;transition:width .6s}
-.field{width:100%;border:1px solid #e0e5da;background:#fffef9;border-radius:12px;padding:12px;color:#40553e;font-size:13px;margin:7px 0}
-textarea.field{min-height:88px;resize:vertical}
-.primary{border:0;border-radius:999px;background:#3d6042;color:white;padding:11px 16px;font-size:12px;font-weight:600}
-.secondary{border:1px solid #dfe5d9;border-radius:999px;background:#f5f6ef;color:#4e6749;padding:10px 14px;font-size:12px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.memory-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #edf0e8}
-.memory-thumb{width:62px;height:62px;flex:0 0 62px;border-radius:12px;background:#e9eddf;display:grid;place-items:center;overflow:hidden}
-.memory-thumb img{width:100%;height:100%;object-fit:cover}
-.memory-item b{display:block;font-size:12px;color:#405640}
-.memory-item small{font-size:10px;color:#8a9583}
-.disclaimer{font-size:10px;line-height:1.5;color:#8b9584;margin-top:12px}
-.toast{position:fixed;z-index:20;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#354b36;color:#fff;border-radius:999px;padding:10px 15px;font-size:11px;box-shadow:var(--shadow);transition:.25s;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:700px){.scene{min-height:calc(100svh - 68px)}.plant-stage{height:min(72svh,690px);max-width:560px}.sheet{left:50%;right:auto;width:min(560px,100%);transform:translate(-50%,105%);border:1px solid #fff}.sheet.open{transform:translate(-50%,0)}.sheet-backdrop{background:#27372825}}
-@media(max-height:690px){.hello{top:1%}.plant-stage{height:62svh;min-height:340px;margin-top:25px}.touch-hint{bottom:2%}.quick-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+:root{--ivory:#f4f0e7;--ink:#314333;--muted:#82907d;--green:#52704a;--terra:#b97650}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif}
+body{overscroll-behavior:none}.scene{position:relative;width:100%;height:100%;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#e2e9d8 0%,#edf0e5 33%,#f4f0e7 72%);touch-action:none}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff75,transparent 45%),radial-gradient(ellipse at 50% 100%,#c3d0b65c,transparent 45%);pointer-events:none}
+.brand{position:absolute;z-index:4;top:calc(20px + env(safe-area-inset-top));left:22px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#526a48}.brand span{display:block;font-size:9px;letter-spacing:.2em;font-weight:500;color:#87917e;margin-top:3px}
+.greeting{position:absolute;z-index:3;top:calc(83px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}.greeting h1{font:500 clamp(28px,6vw,42px) 'Playfair Display',serif;margin:0;color:#344a36;letter-spacing:-.03em}.greeting p{font-size:13px;color:#7c8976;margin:7px 0 0}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.04em;color:#7c8976;pointer-events:none;transition:opacity .8s}
+.water{position:absolute;z-index:5;right:22px;bottom:calc(25px + env(safe-area-inset-bottom));width:68px;height:68px;border:1px solid #ffffffb0;border-radius:23px;background:linear-gradient(145deg,#fffdf5,#e9e6d8);box-shadow:0 9px 28px #41533b20;display:grid;place-items:center;touch-action:manipulation;transition:transform .2s,box-shadow .2s}
+.water:active{transform:scale(.92)}.water svg{width:42px;height:42px;filter:drop-shadow(0 3px 2px #7a654422)}.water small{position:absolute;bottom:-19px;font-size:10px;color:#72816c;white-space:nowrap}
+.mood{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(42px + env(safe-area-inset-bottom));font-size:11px;color:#82907d;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}.mood.show{opacity:1}
+.sound{position:absolute;right:22px;top:calc(20px + env(safe-area-inset-top));z-index:5;border:1px solid #ffffffa8;background:#ffffff65;color:#71816b;border-radius:50%;width:38px;height:38px;font-size:16px}
+.toast{position:absolute;z-index:6;top:calc(132px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);padding:9px 15px;border-radius:20px;background:#ffffffd9;color:#52684c;font-size:12px;box-shadow:0 8px 25px #344b3612;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.scene{max-width:100%;}.water{right:36px;bottom:34px}.hint{bottom:120px}.mood{bottom:52px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="app" id="app">
-  <header class="topbar">
-    <div class="brand">IQ PLANTS <span>COMPANION</span></div>
-    <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Turn gentle sounds on">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound off</span>
-    </button>
-  </header>
-  <section class="scene" aria-label="Oliver's little world">
-    <div class="hello" id="hello">
-      <div class="eyebrow">A little world of your own</div>
-      <h1 id="greeting">Hello, I'm Oliver.</h1>
-      <p id="subGreeting">Your little green companion.</p>
-    </div>
-    <div class="plant-stage" id="plantStage" aria-label="Touch Oliver's leaves to interact">
-      <svg class="plant-art" id="plantArt" viewBox="0 0 520 760" role="img" aria-label="Golden Pothos plant in a terracotta pot with a subtle face">
-        <defs>
-          <linearGradient id="leafA" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#234a32"/><stop offset=".5" stop-color="#4d8050"/><stop offset="1" stop-color="#a5c57b"/></linearGradient>
-          <linearGradient id="leafB" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#28563a"/><stop offset=".55" stop-color="#6d9c5c"/><stop offset="1" stop-color="#c0d18a"/></linearGradient>
-          <linearGradient id="leafC" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#326b43"/><stop offset=".6" stop-color="#81a85e"/><stop offset="1" stop-color="#c3d58c"/></linearGradient>
-          <linearGradient id="potClay" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#a66e4e"/><stop offset=".3" stop-color="#d5a17a"/><stop offset=".72" stop-color="#c38a65"/><stop offset="1" stop-color="#986247"/></linearGradient>
-          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65533a"/><stop offset="1" stop-color="#39372a"/></linearGradient>
-          <radialGradient id="lightHalo"><stop stop-color="#fffef2" stop-opacity=".8"/><stop offset="1" stop-color="#fffef2" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse class="ground" cx="260" cy="690" rx="155" ry="24" fill="#829777" opacity=".22"/>
-        <ellipse cx="260" cy="365" rx="230" ry="260" fill="url(#lightHalo)" opacity=".7"/>
-        <g class="canopy" id="canopy">
-          <g class="stems">
-            <path d="M258 585 C218 505 174 433 119 355 C85 307 59 274 42 234"/>
-            <path d="M260 585 C306 502 348 425 402 348 C437 297 465 257 482 217"/>
-            <path d="M259 583 C244 478 237 386 221 293 C211 236 196 192 177 151"/>
-            <path d="M262 583 C281 480 291 391 304 303 C312 244 314 195 303 144"/>
-            <path class="thin" d="M255 567 C197 517 147 469 100 414"/>
-            <path class="thin" d="M265 562 C327 512 378 459 425 405"/>
-            <path class="thin" d="M257 548 C224 474 210 411 191 346"/>
-          </g>
-          <g id="leafLayer"></g>
-          <g class="new-leaf" id="newLeaf">
-            <path d="M260 274 C228 244 235 205 260 186 C286 206 294 244 260 274Z" fill="url(#leafC)" stroke="#47764a" stroke-width="1.2"/>
-            <path d="M260 188 Q260 231 260 273" fill="none" stroke="#d1dfa9" stroke-width="1.3"/>
-          </g>
-        </g>
-        <g class="pot-group">
-          <path d="M154 574 L366 574 L341 708 Q260 735 179 708Z" fill="url(#potClay)" stroke="#a16c4c" stroke-width="1.3"/>
-          <ellipse cx="260" cy="575" rx="108" ry="21" fill="#9f6849"/>
-          <ellipse cx="260" cy="568" rx="99" ry="15" fill="url(#soil)"/>
-          <path d="M176 592 Q260 612 344 592" fill="none" stroke="#f1cfac" stroke-width="3" opacity=".48"/>
-          <path d="M185 683 Q260 705 335 683" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".36"/>
-          <path d="M197 713 Q260 728 323 713" fill="none" stroke="#f4d8b8" stroke-width="2" opacity=".22"/>
-          <g class="pot-face" aria-label="Oliver's subtle face">
-            <ellipse class="eye" cx="232" cy="641" rx="4" ry="5.1"/>
-            <ellipse class="eye" cx="288" cy="641" rx="4" ry="5.1"/>
-            <path class="smile" d="M240 658 Q260 673 280 658"/>
-            <circle class="blush" cx="216" cy="653" r="7"/>
-            <circle class="blush" cx="304" cy="653" r="7"/>
-          </g>
-        </g>
-        <g id="effects"></g>
-      </svg>
-    </div>
-    <div class="touch-hint" id="touchHint"><span class="dot"></span>Touch a leaf. See what happens.</div>
-    <div class="bubble" id="bubble" role="status"></div>
-    <nav class="quick-actions" id="quickActions" aria-label="Oliver's quick actions">
-      <button class="quick-action" data-open="care" data-label="Care" aria-label="Care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></button>
-      <button class="quick-action" data-open="growth" data-label="Growth" aria-label="Growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21v-9"/><path d="M12 13C5 13 3 8 4 4c5 0 9 2 8 9Z"/><path d="M12 17c0-6 4-9 9-9 1 5-2 9-9 9Z"/></svg></button>
-      <button class="quick-action" data-open="memories" data-label="Memories" aria-label="Memories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.6c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/></svg></button>
-      <button class="quick-action" data-open="more" data-label="More" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
-    </nav>
-  </section>
+<main class="scene" aria-label="Oliver, your interactive 3D plant companion">
+  <div class="brand">IQ PLANTS<span>YOUR LITTLE GREEN WORLD</span></div>
+  <button class="sound" id="sound" aria-label="Toggle sound" title="Sound off">♪</button>
+  <header class="greeting"><h1>Oliver</h1><p>I'm happy you're here.</p></header>
+  <canvas id="world" aria-label="Drag to turn Oliver, gently touch his leaves"></canvas>
+  <div class="hint" id="hint">Gently touch a leaf · Drag to explore</div>
+  <div class="mood" id="mood" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
+  <button class="water" id="water" aria-label="Water Oliver" title="Water Oliver">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 27h29v23c0 4-3 7-7 7H24c-4 0-7-3-7-7V27Z" fill="#C78A60" stroke="#A96E4D" stroke-width="2"/><path d="M20 27c0-5 5-9 12-9s12 4 12 9" fill="#D9A47B" stroke="#A96E4D" stroke-width="2"/><path d="M46 32h6c5 0 8 4 8 9v2" stroke="#A96E4D" stroke-width="5" stroke-linecap="round"/><path d="M18 31 8 24c-3-2-5 0-4 3l9 12" stroke="#A96E4D" stroke-width="5" stroke-linecap="round"/><path d="M31 8c-4 6-5 8-5 11a5 5 0 0 0 10 0c0-3-1-5-5-11Z" fill="#78A9A0"/></svg>
+    <small>Water me</small>
+  </button>
 </main>
-<div class="sheet-backdrop" id="backdrop"></div>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet-handle"></div>
-  <div class="sheet-head">
-    <div><div class="kicker">IQ Plants · Oliver</div><h2 id="sheetTitle">A little care goes a long way</h2><p class="sheet-intro" id="sheetIntro">Let's keep your plant happy, one small moment at a time.</p></div>
-    <button class="close" id="closeSheet" aria-label="Close">×</button>
-  </div>
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="care">Care</button>
-    <button class="tab" data-tab="growth">Growth</button>
-    <button class="tab" data-tab="memories">Memories</button>
-    <button class="tab" data-tab="talk">Talk</button>
-    <button class="tab" data-tab="settings">Settings</button>
-  </div>
-  <div class="panel" id="panel"></div>
-</section>
-<div class="toast" id="toast" role="status"></div>
-<input type="file" id="photoInput" accept="image/*" hidden>
-<script>
-(()=> {
-  const $=s=>document.querySelector(s);
-  const $$=s=>[...document.querySelectorAll(s)];
-  const stage=$('#plantStage'), leafLayer=$('#leafLayer'), sheet=$('#sheet'), backdrop=$('#backdrop'), panel=$('#panel'), bubble=$('#bubble'), quick=$('#quickActions');
-  const storageKey='iqplants-oliver-v1';
-  const baseLeaves=[
-    [119,355,'M119 355 C55 366 16 321 29 257 C38 212 70 184 101 174 C154 213 168 293 119 355Z','leafA',-1.2],
-    [402,348,'M402 348 C466 358 507 316 492 252 C482 207 451 181 420 171 C368 209 354 288 402 348Z','leafB',-2.2],
-    [221,293,'M221 293 C165 285 141 232 164 177 C181 137 214 116 245 111 C286 164 282 245 221 293Z','leafC',-.5],
-    [304,303,'M304 303 C361 290 384 235 360 180 C342 140 309 117 278 113 C238 168 243 249 304 303Z','leafA',-3],
-    [174,438,'M174 438 C112 441 75 402 84 350 C91 308 123 279 153 269 C204 314 215 389 174 438Z','leafB',-1.7],
-    [347,438,'M347 438 C409 441 446 401 437 349 C430 307 398 279 368 269 C317 314 306 389 347 438Z','leafC',-2.8],
-    [103,474,'M103 474 C49 469 21 432 34 387 C45 351 73 331 100 326 C139 367 145 433 103 474Z','leafA',-.8],
-    [417,474,'M417 474 C471 469 499 432 486 387 C475 351 447 331 420 326 C381 367 375 433 417 474Z','leafB',-2.5],
-    [192,521,'M192 521 C140 511 116 472 132 429 C146 394 175 376 202 378 C233 423 235 489 192 521Z','leafC',-3.4],
-    [328,521,'M328 521 C380 511 404 472 388 429 C374 394 345 376 318 378 C287 423 285 489 328 521Z','leafA',-1.1]
-  ];
-  const extraLeaves=[
-    [145,315,'M145 315 C100 315 77 281 89 242 C98 211 122 193 145 191 C178 228 178 282 145 315Z','leafC',-2],
-    [373,308,'M373 308 C418 311 441 278 430 239 C421 207 398 190 375 187 C342 224 340 278 373 308Z','leafA',-1.5],
-    [226,390,'M226 390 C182 388 161 355 174 319 C185 291 207 276 230 275 C257 309 258 363 226 390Z','leafB',-2.5],
-    [298,390,'M298 390 C342 388 363 355 350 319 C339 291 317 276 294 275 C267 309 266 363 298 390Z','leafC',-.7],
-    [148,525,'M148 525 C108 516 93 485 109 454 C122 429 144 418 164 420 C188 450 181 500 148 525Z','leafA',-2.8],
-    [372,525,'M372 525 C412 516 427 485 411 454 C398 429 376 418 356 420 C332 450 339 500 372 525Z','leafB',-1.3],
-    [241,222,'M241 222 C209 202 213 168 236 151 C260 168 271 199 241 222Z','leafA',-1.8],
-    [280,223,'M280 223 C312 202 308 168 285 151 C261 168 250 199 280 223Z','leafC',-2.2]
-  ];
-  let state={stage:1,wateredAt:null,soil:null,memories:[],name:'Oliver',sound:false,visits:0,lastVisit:null,giftMessage:'',greetingSeen:false};
-  try{state={...state,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch(e){}
-  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}};
-  const dateLabel=iso=>iso?new Date(iso).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Not recorded yet';
-  const stageNames=['Little Oliver','Finding his feet','Growing happily','Flourishing','Grown up'];
-  const stageCopy=['A little starter plant.','A few more leaves are finding their way.','Your plant is filling out.','Longer vines and a fuller canopy.','A lush, established companion.'];
-  function makeLeaf(item,index){
-    const [x,y,d,fill,delay]=item;
-    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('class','leaf');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Touch leaf '+(index+1));g.dataset.leaf=index;
-    g.style.setProperty('--delay',delay+'s');g.style.setProperty('--dur',(5.2+(index%4)*.48)+'s');
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);path.setAttribute('fill','url(#'+fill+')');g.append(path);
-    const vein=document.createElementNS('http://www.w3.org/2000/svg','path');vein.setAttribute('class','vein');vein.setAttribute('d','M'+x+' '+(y-150)+' Q'+(x-3)+' '+(y-65)+' '+x+' '+y);g.append(vein);
-    const secondary=document.createElementNS('http://www.w3.org/2000/svg','path');secondary.setAttribute('class','secondary');secondary.setAttribute('d',`M${x} ${y-75} q-22 -13 -37 -29 M${x} ${y-48} q22 -14 37 -30`);g.append(secondary);
-    g.addEventListener('click',()=>touchLeaf(g));
-    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touchLeaf(g)}});
-    return g;
-  }
-  function renderPlant(){
-    leafLayer.innerHTML='';
-    const count=10+Math.max(0,state.stage-1)*2;
-    const all=[...baseLeaves,...extraLeaves];
-    all.slice(0,count).forEach((leaf,i)=>leafLayer.append(makeLeaf(leaf,i)));
-    $('#canopy').style.transform='scale('+(1+(state.stage-1)*.035)+')';
-    $('#newLeaf').style.opacity=state.stage>=2?'1':'.88';
-  }
-  function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
-  let bubbleTimer;
-  function say(message){bubble.textContent=message;bubble.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),2600)}
-  function playTone(freq=540,duration=.08){if(!state.sound)return;try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;osc.type='sine';gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02);osc.onended=()=>ctx.close()}catch(e){}}
-  function touchLeaf(el){el.classList.remove('touched');void el.offsetWidth;el.classList.add('touched');setTimeout(()=>el.classList.remove('touched'),800);say(['That tickles a little.','A little hello from me.','I like the sunshine here.'][Math.floor(Math.random()*3)]);playTone(620,.06)}
-  function openQuick(){quick.classList.add('visible');$('#touchHint').style.opacity='0';}
-  function openSheet(tab='care'){quick.classList.remove('visible');backdrop.classList.add('open');sheet.classList.add('open');document.body.style.overflow='hidden';renderTab(tab)}
-  function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');document.body.style.overflow='';}
-  function setActiveTab(tab){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
-  function renderTab(tab){
-    setActiveTab(tab);
-    const titles={care:'A little care goes a long way',growth:'Look how we’re growing',memories:'Our little memories',talk:'A moment with Oliver',settings:'Make this little world yours'};
-    const intros={care:'Small check-ins help me thrive. No watering by calendar.',growth:'My digital leaves change as your real plant grows.',memories:'The little moments worth keeping.',talk:'A few words, whenever you feel like it.',settings:'A few gentle preferences for our time together.'};
-    $('#sheetTitle').textContent=titles[tab];$('#sheetIntro').textContent=intros[tab];
-    if(tab==='care')renderCare();if(tab==='growth')renderGrowth();if(tab==='memories')renderMemories();if(tab==='talk')renderTalk();if(tab==='settings')renderSettings();
-  }
-  function renderCare(){
-    panel.innerHTML=`<strong>What shall we do together?</strong>
-      <div class="action-list">
-        <button class="action-card" data-action="soil"><span class="icon">🪴</span><b>Check my soil</b><small>See if the top layer is dry</small></button>
-        <button class="action-card" data-action="water"><span class="icon">💧</span><b>I watered Oliver</b><small>Record a watering moment</small></button>
-        <button class="action-card" data-action="light"><span class="icon">☀️</span><b>Check my light</b><small>Find my happy place</small></button>
-        <button class="action-card" data-action="leaf"><span class="icon">🌱</span><b>I see a new leaf</b><small>Save a growth milestone</small></button>
-      </div>
-      <div class="feedback" id="careFeedback">Touch an action and I'll guide you.</div>
-      <p><strong>My happy place:</strong> Bright, indirect light. Keep me away from harsh afternoon sun.</p>
-      <p><strong>Watering:</strong> Feel the top 2–3 cm of soil. If dry, water thoroughly and let excess drain. If damp, wait and check again later.</p>
-      <p><strong>Pet safety:</strong> Golden Pothos can be harmful if chewed or ingested by cats or dogs. Keep me out of their reach.</p>
-      <p class="disclaimer">Care guidance is general. Check your plant's actual soil and growing conditions before watering.</p>`;
-  }
-  function renderGrowth(){
-    const pct=state.stage*20;
-    panel.innerHTML=`<div class="row" style="justify-content:space-between"><strong>${stageNames[state.stage-1]}</strong><span>${state.stage} of 5</span></div><div class="progress"><span style="width:${pct}%"></span></div><p>${stageCopy[state.stage-1]}</p><p>Tell me when you notice real growth. I'll gradually grow on screen too — the pot stays the same while my leaves and vines become fuller.</p><div class="action-list"><button class="action-card" data-action="leaf"><span class="icon">🌱</span><b>Record a new leaf</b><small>Confirm a real milestone</small></button><button class="action-card" data-action="photo"><span class="icon">📷</span><b>Add a growth photo</b><small>Keep a visual memory</small></button></div><div class="feedback">Growth is based on your observations and photos, not on how often you water me.</div><p class="disclaimer">Prototype note: growth progress is currently saved only in this browser on this device.</p>`;
-  }
-  function renderMemories(){
-    const gift=state.giftMessage?'<div class="feedback"><strong>A message kept close</strong><br>'+escapeHtml(state.giftMessage)+'</div>':'';
-    const items=state.memories.slice().reverse().map(m=>'<div class="memory-item"><div class="memory-thumb">'+(m.photo?'<img src="'+m.photo+'" alt="Growth memory">':'🌱')+'</div><div><b>'+escapeHtml(m.title)+'</b><small>'+dateLabel(m.date)+'</small><div>'+escapeHtml(m.note||'A little moment in Oliver’s story.')+'</div></div></div>').join('');
-    panel.innerHTML=gift+'<div class="row" style="justify-content:space-between"><strong>Things worth remembering</strong><button class="secondary" data-action="add-note">Add a note</button></div>'+ (items||'<div class="feedback">Your story with Oliver starts here. Add a photo, a note or a new-leaf moment.</div>')+'<p class="disclaimer">These memories are currently stored locally in this prototype. Private cloud storage will be added with owner accounts.</p>';
-  }
-  function renderTalk(){
-    panel.innerHTML='<strong>What would you like to know?</strong><div class="action-list"><button class="action-card" data-chat="care"><span class="icon">🌿</span><b>How do I care for you?</b><small>Oliver’s care basics</small></button><button class="action-card" data-chat="growth"><span class="icon">🌱</span><b>How are you growing?</b><small>About growth stages</small></button><button class="action-card" data-chat="hello"><span class="icon">👋</span><b>Just saying hello</b><small>A little greeting</small></button><button class="action-card" data-chat="pets"><span class="icon">🐾</span><b>Are you pet-friendly?</b><small>Important safety note</small></button></div><div class="feedback" id="talkReply">I’m here when you need me. For now, I know my own species and care guide — no made-up plant-health diagnoses.</div>';
-  }
-  function renderSettings(){
-    panel.innerHTML='<label for="plantName"><strong>What would you like to call me?</strong></label><input class="field" id="plantName" maxlength="24" value="'+escapeHtml(state.name)+'"><label for="giftNote"><strong>A gift message or little story</strong></label><textarea class="field" id="giftNote" maxlength="500" placeholder="A little message to keep...">'+escapeHtml(state.giftMessage)+'</textarea><div class="row"><button class="primary" data-action="save-settings">Save my little world</button><button class="secondary" data-action="reset-demo">Reset preview</button></div><p class="disclaimer">This preview stores settings in this browser only. Owner verification and secure account syncing are not connected yet.</p>';
-  }
-  function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function feedback(message){const el=$('#careFeedback');if(el)el.textContent=message}
-  function handleAction(action){
-    if(action==='soil'){panel.innerHTML='<strong>How does the top of my soil feel?</strong><p>Check the top 2–3 cm with your finger.</p><div class="row"><button class="primary" data-action="soil-dry">It feels dry</button><button class="secondary" data-action="soil-damp">Still damp</button></div><div class="feedback">A quick soil check is better than watering by schedule.</div>';return}
-    if(action==='soil-dry'){state.soil='dry';save();panel.innerHTML='<div class="feedback"><strong>Thanks for checking.</strong><br>If the top layer is dry, give me a thorough drink and let the excess water drain away. Avoid leaving water in my saucer.</div><button class="primary" data-action="water">I&#39;ve watered Oliver</button><button class="secondary" data-action="care-back">Back to care</button>';return}
-    if(action==='soil-damp'){state.soil='damp';save();panel.innerHTML='<div class="feedback"><strong>Good to know.</strong><br>If my soil is still damp, let&#39;s wait. Check again later rather than watering me now.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
-    if(action==='water'){state.wateredAt=new Date().toISOString();save();say('That felt refreshing. Thank you.');playTone(500,.1);panel.innerHTML='<div class="feedback"><strong>Watering recorded.</strong><br>Thank you for looking after me. My last watering was recorded as '+dateLabel(state.wateredAt)+'. Let the soil guide the next one.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
-    if(action==='light'){panel.innerHTML='<strong>My happy place</strong><p>Bright, indirect light is usually best for Golden Pothos. A spot near a bright window, out of harsh direct afternoon sun, is a good starting point.</p><div class="feedback">If my leaves are getting scorched or growth is very stretched, reassess the light and the room conditions.</div><button class="secondary" data-action="care-back">Back to care</button>';return}
-    if(action==='leaf'){if(state.stage<5)state.stage++;const memory={title:'A new leaf appeared',date:new Date().toISOString(),note:'A growth milestone you spotted.'};state.memories.push(memory);save();renderPlant();say('Look what I’ve grown!');playTone(690,.12);renderTab('growth');toast('A new growth moment saved');return}
-    if(action==='photo'){ $('#photoInput').click();return}
-    if(action==='add-note'){panel.innerHTML='<strong>Add a little memory</strong><input class="field" id="noteTitle" maxlength="50" placeholder="Give this moment a name"><textarea class="field" id="noteText" maxlength="300" placeholder="What would you like to remember?"></textarea><button class="primary" data-action="save-note">Save memory</button>';return}
-    if(action==='save-note'){const title=$('#noteTitle')?.value.trim()||'A little memory';const note=$('#noteText')?.value.trim()||'';state.memories.push({title,note,date:new Date().toISOString()});save();renderTab('memories');toast('Memory saved');return}
-    if(action==='save-settings'){state.name=$('#plantName').value.trim()||'Oliver';state.giftMessage=$('#giftNote').value.trim();save();$('#greeting').textContent='Hello, I’m '+state.name+'.';toast('Your little world is saved');return}
-    if(action==='reset-demo'){if(confirm('Reset Oliver’s local preview data on this device?')){localStorage.removeItem(storageKey);location.reload()}return}
-    if(action==='care-back'){renderTab('care');return}
-  }
-  function handleChat(topic){const replies={care:'I’m a Golden Pothos. I like bright, indirect light. Check the top 2–3 cm of soil and water when it has dried sufficiently, letting extra water drain away.',growth:'My digital growth changes when you confirm a real new leaf or save a growth observation. My pot stays the same size while my leaves and vines become fuller.',hello:'Hello again. It’s nice to have you here. Want to see how my leaves are doing?',pets:'I’m not pet-safe to chew. Golden Pothos can be harmful to cats and dogs if ingested, so please keep me somewhere they cannot nibble.'};$('#talkReply').textContent=replies[topic]||'Hello from Oliver.'}
-  stage.addEventListener('click',e=>{if(e.target.closest('.leaf'))return;openQuick();say('You found my little world.');});
-  stage.addEventListener('pointerdown',e=>{if(e.target.closest('.leaf'))return;});
-  $('#plantStage').addEventListener('dblclick',()=>{openQuick();openSheet('care')});
-  $$('.quick-action').forEach(b=>b.addEventListener('click',()=>openSheet(b.dataset.open==='more'?'settings':b.dataset.open)));
-  $$('.tab').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.tab)));
-  $('#closeSheet').addEventListener('click',closeSheet);backdrop.addEventListener('click',closeSheet);
-  panel.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a){handleAction(a.dataset.action);return}const c=e.target.closest('[data-chat]');if(c)handleChat(c.dataset.chat)});
-  $('#soundToggle').addEventListener('click',()=>{state.sound=!state.sound;save();$('#soundToggle').setAttribute('aria-pressed',String(state.sound));$('#soundToggle span').textContent=state.sound?'Sound on':'Sound off';$('#soundToggle').setAttribute('aria-label',state.sound?'Turn gentle sounds off':'Turn gentle sounds on');toast(state.sound?'Gentle sounds enabled':'Sound turned off');if(state.sound)playTone(540,.07)});
-  $('#photoInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const bitmap=await createImageBitmap(file);const scale=Math.min(1,720/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const photo=canvas.toDataURL('image/jpeg',.62);state.memories.push({title:'A growth photo',date:new Date().toISOString(),note:'A photo from Oliver’s journey.',photo});save();renderTab('memories');toast('Photo memory saved on this device')}catch(err){toast('That photo could not be added. Please try another.')}e.target.value=''});
-  
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-  state.visits=(state.visits||0)+1;const returning=state.visits>1;state.lastVisit=new Date().toISOString();save();
-  renderPlant();$('#soundToggle').setAttribute('aria-pressed',String(state.sound));$('#soundToggle span').textContent=state.sound?'Sound on':'Sound off';$('#soundToggle').setAttribute('aria-label',state.sound?'Turn gentle sounds off':'Turn gentle sounds on');$('#greeting').textContent=state.name==='Oliver'?(returning?'Lovely to see you again.':'Hello, I’m Oliver.'):'Hello, I’m '+state.name+'.';$('#subGreeting').textContent=returning?'I’ve been growing while you were away.':'Your little green companion.';
-  if(state.giftMessage&&!state.greetingSeen){setTimeout(()=>say('A little message was left here for you.'),1300);state.greetingSeen=true;save()}
-  // Show a brief greeting on first visit, then return to the quiet plant-only state.
-  setTimeout(()=>{if(!quick.classList.contains('visible'))$('#touchHint').style.opacity='1'},900);
-})();
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#world'), sceneRoot=document.querySelector('.scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe9eddf,8,18);
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.2,9.4);
+scene.add(new THREE.HemisphereLight(0xfff8e9,0x718267,2.0));
+const key=new THREE.DirectionalLight(0xffedcf,3.1);key.position.set(-4,7,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0xc8e4ae,2.1);rim.position.set(4,4,-4);scene.add(rim);
+const fill=new THREE.PointLight(0xffd8bd,35,12);fill.position.set(0,2,4);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({color:0xe2e7d8,transparent:true,opacity:.55}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.48;scene.add(ground);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.55,48),new THREE.MeshBasicMaterial({color:0x64765c,transparent:true,opacity:.15}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.35,.58,1);shadow.position.set(0,-1.465,0);scene.add(shadow);
+
+const oliver=new THREE.Group();scene.add(oliver);oliver.position.y=-.15;
+const potMat=new THREE.MeshStandardMaterial({color:0xb96f4b,roughness:.72});
+const rimMat=new THREE.MeshStandardMaterial({color:0xd18b61,roughness:.62});
+const soilMat=new THREE.MeshStandardMaterial({color:0x443328,roughness:1});
+const potProfile=[new THREE.Vector2(.0,-1.35),new THREE.Vector2(.68,-1.35),new THREE.Vector2(.78,-1.24),new THREE.Vector2(.9,-.2),new THREE.Vector2(.86,-.12),new THREE.Vector2(.0,-.12)];
+const pot=new THREE.Mesh(new THREE.LatheGeometry(potProfile,64),potMat);oliver.add(pot);
+const lip=new THREE.Mesh(new THREE.TorusGeometry(.88,.075,14,64),rimMat);lip.rotation.x=Math.PI/2;lip.position.y=-.13;oliver.add(lip);
+const soil=new THREE.Mesh(new THREE.CircleGeometry(.79,48),soilMat);soil.rotation.x=-Math.PI/2;soil.position.y=-.115;oliver.add(soil);
+const foot=new THREE.Mesh(new THREE.CylinderGeometry(.69,.72,.12,64),rimMat);foot.position.y=-1.34;oliver.add(foot);
+
+// Face is mounted on the front of the pot. Eye groups allow blinks and expression changes.
+const face=new THREE.Group();face.position.set(0,-.64,.78);oliver.add(face);
+const eyeWhite=new THREE.MeshStandardMaterial({color:0xfff7e9,roughness:.35});
+const irisMat=new THREE.MeshStandardMaterial({color:0x6c512b,roughness:.24});
+const pupilMat=new THREE.MeshStandardMaterial({color:0x171c15,roughness:.15});
+const glintMat=new THREE.MeshBasicMaterial({color:0xffffff});
+const eyes=[];
+for(const x of [-.29,.29]){
+ const eye=new THREE.Group();eye.position.set(x,.08,.08);face.add(eye);
+ const white=new THREE.Mesh(new THREE.SphereGeometry(.18,24,20),eyeWhite);white.scale.set(.82,1.08,.42);eye.add(white);
+ const iris=new THREE.Mesh(new THREE.SphereGeometry(.112,24,20),irisMat);iris.position.set(0,-.005,.145);iris.scale.z=.48;eye.add(iris);
+ const pupil=new THREE.Mesh(new THREE.SphereGeometry(.072,20,16),pupilMat);pupil.position.set(0,-.005,.19);pupil.scale.z=.42;eye.add(pupil);
+ const glint=new THREE.Mesh(new THREE.SphereGeometry(.027,12,12),glintMat);glint.position.set(-.035,.045,.22);eye.add(glint);
+ eyes.push({eye,white,iris,pupil});
+}
+const browMat=new THREE.MeshStandardMaterial({color:0x573b29,roughness:.8});
+for(const x of [-.29,.29]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.16,4,8),browMat);b.position.set(x,.34,.1);b.rotation.z=x<0?-.23:.23;face.add(b)}
+const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.12,-.18,.16),new THREE.Vector3(0,-.27,.19),new THREE.Vector3(.12,-.18,.16));
+const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,18,.018,8,false),new THREE.MeshStandardMaterial({color:0x583c2d,roughness:.8}));face.add(smile);
+const blushMat=new THREE.MeshBasicMaterial({color:0xe98f79,transparent:true,opacity:.28});
+for(const x of [-.53,.53]){const blush=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),blushMat);blush.scale.set(1,.55,.15);blush.position.set(x,-.12,.13);face.add(blush)}
+
+// A leaf is a sculpted, curved parametric mesh with a central vein and separate pivot.
+const leafMatA=new THREE.MeshPhysicalMaterial({color:0x3f873f,roughness:.38,metalness:0,clearcoat:.34,clearcoatRoughness:.3,side:THREE.DoubleSide});
+const leafMatB=new THREE.MeshPhysicalMaterial({color:0x6b9c42,roughness:.4,clearcoat:.28,side:THREE.DoubleSide});
+const veinMat=new THREE.MeshStandardMaterial({color:0xb7cf76,roughness:.55});
+const leaves=[];
+function makeLeaf(parent,angle,length,width,material,phase=0){
+ const pivot=new THREE.Group();parent.add(pivot);
+ const geo=new THREE.BufferGeometry(),verts=[],norms=[],uv=[],idx=[];
+ const rows=18,cols=16;
+ for(let i=0;i<=rows;i++){const t=i/rows;const half=width*Math.pow(Math.sin(Math.PI*t),.78)*(0.82+.18*Math.sin(Math.PI*t));for(let j=0;j<=cols;j++){const u=j/cols*2-1;const x=u*half;const y=length*t;const z=.13*Math.sin(Math.PI*t)*(1-u*u)-.11*t*t+Math.abs(u)*.035*Math.sin(Math.PI*t);verts.push(x,y,z);uv.push(j/cols,t)}}
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const a=i*(cols+1)+j,b=a+cols+1;idx.push(a,b,a+1,b,b+1,a+1)}
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,material);pivot.add(mesh);
+ const points=[];for(let i=1;i<12;i++){const t=i/12;points.push(new THREE.Vector3(0,length*t,.145*Math.sin(Math.PI*t)-.11*t*t+.006))}
+ const vein=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),20,.009,5,false),veinMat);pivot.add(vein);
+ // side veins are understated but catch the light
+ for(const side of [-1,1])for(let k=3;k<9;k+=2){const t=k/12,half=width*Math.pow(Math.sin(Math.PI*t),.78);const pts=[new THREE.Vector3(0,length*t,.15*Math.sin(Math.PI*t)-.11*t*t),new THREE.Vector3(side*half*.48,length*(t+.055),.13*Math.sin(Math.PI*(t+.055))-.11*(t+.055)**2+.008)];pivot.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),6,.0035,4,false),veinMat))}
+ pivot.rotation.z=angle;pivot.userData={baseZ:angle,phase,length};pivot.position.y=0;leaves.push(pivot);return pivot;
+}
+const canopy=new THREE.Group();canopy.position.y=-.05;oliver.add(canopy);
+const leafSpecs=[
+ [-1.12,1.65,.48,leafMatB],[-.68,1.95,.52,leafMatA],[-.2,2.05,.53,leafMatB],[.28,1.92,.5,leafMatA],[.78,1.72,.5,leafMatB],[1.15,1.42,.43,leafMatA],
+ [-1.65,1.15,.42,leafMatA],[-.95,1.22,.42,leafMatB],[-.35,1.35,.43,leafMatA],[.35,1.34,.44,leafMatB],[.95,1.2,.42,leafMatA],[1.62,1.08,.4,leafMatB],
+ [-2.05,.8,.35,leafMatB],[-1.38,.78,.36,leafMatA],[-.55,.92,.35,leafMatB],[.48,.88,.36,leafMatA],[1.35,.78,.36,leafMatB],[2.02,.72,.34,leafMatA]
+];
+leafSpecs.forEach((s,i)=>{const p=makeLeaf(canopy,s[1],s[2],s[3],s[4],i*.8);p.position.set(Math.sin(s[0])*s[2]*.28,.04+Math.cos(s[0])*.18,Math.cos(s[0])*.24);p.rotation.z=s[0];p.rotation.x=Math.cos(s[0])*.42;p.rotation.y=Math.sin(s[0])*.2});
+// stems arc from the soil into the canopy
+const stemMat=new THREE.MeshStandardMaterial({color:0x547d43,roughness:.65});
+for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-.1,0),new THREE.Vector3(Math.sin(a)*.24,.38,Math.cos(a)*.24),new THREE.Vector3(Math.sin(a)*.48,1.0,Math.cos(a)*.42),new THREE.Vector3(Math.sin(a)*.72,1.45,Math.cos(a)*.55)]);canopy.add(new THREE.Mesh(new THREE.TubeGeometry(curve,28,.025,7,false),stemMat))}
+
+// Tiny watering jug prop in the 3D world, mirrored by a fixed accessible button.
+const jug=new THREE.Group();scene.add(jug);jug.position.set(2.05,-1.12,.25);jug.rotation.y=-.3;
+const jugMat=new THREE.MeshStandardMaterial({color:0xc98c64,roughness:.55});
+const jugBody=new THREE.Mesh(new THREE.SphereGeometry(.28,24,18),jugMat);jugBody.scale.set(1,.82,.78);jug.add(jugBody);
+const jugNeck=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,.15,24),jugMat);jugNeck.position.y=.22;jug.add(jugNeck);
+const spout=new THREE.Mesh(new THREE.CylinderGeometry(.055,.11,.42,16),jugMat);spout.position.set(-.3,.12,0);spout.rotation.z=-.9;jug.add(spout);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.2,.045,10,24,Math.PI*1.5),jugMat);handle.position.set(.23,.05,-.01);handle.rotation.y=Math.PI/2;jug.add(handle);
+const jugLight=new THREE.PointLight(0xffd6a2,2,2);jugLight.position.set(0,.3,0);jug.add(jugLight);
+
+// Water droplets are actual animated 3D objects.
+const drops=[];const dropGeo=new THREE.SphereGeometry(.045,12,10);const dropMat=new THREE.MeshPhysicalMaterial({color:0x8cc9d1,roughness:.08,metalness:.05,transparent:true,opacity:.88});
+function waterAction(){if(watering)return;watering=true;showMood('That feels lovely!');happyUntil=performance.now()+2600;face.scale.set(1.05,1.05,1.05);toast('A little drink for Oliver');for(let i=0;i<12;i++){const d=new THREE.Mesh(dropGeo,dropMat);d.position.set(1.7+(Math.random()-.5)*.4,.0+Math.random()*.4,.6);scene.add(d);drops.push({mesh:d,life:0,delay:i*75})}playTone(660,.09);setTimeout(()=>{watering=false},1800)}
+let watering=false,happyUntil=0,sadUntil=0,lastTap=0,tapCount=0,soundOn=false;
+const mood=document.querySelector('#mood'),toastEl=document.querySelector('#toast');
+function showMood(t){mood.textContent=t;mood.classList.add('show');clearTimeout(showMood.timer);showMood.timer=setTimeout(()=>mood.classList.remove('show'),1900)}
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastEl.classList.remove('show'),1700)}
+function playTone(freq,duration){if(!soundOn)return;try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.045,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.03);o.onended=()=>c.close()}catch{}}
+document.querySelector('#water').addEventListener('click',waterAction);
+document.querySelector('#sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♪';e.currentTarget.title=soundOn?'Sound on':'Sound off';if(soundOn)playTone(580,.12)});
+
+// Pointer gestures: slow movement over a leaf is a soft stroke; quick repeated contact is a playful poke.
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,dragging=false,rotY=0,rotX=0,velY=0,activeLeaf=null,strokeTimer=null;
+function pickLeaf(clientX,clientY){const r=canvas.getBoundingClientRect();pointer.x=(clientX-r.left)/r.width*2-1;pointer.y=-((clientY-r.top)/r.height*2-1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(leaves,true);return hits.length?hits[0].object:null}
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,time:performance.now(),lastX:e.clientX,lastY:e.clientY,moved:0,leaf:pickLeaf(e.clientX,e.clientY)};dragging=false;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.lastX,dy=e.clientY-down.lastY;down.moved+=Math.abs(dx)+Math.abs(dy);if(down.moved>5){dragging=true;rotY+=dx*.008;rotX=Math.max(-.18,Math.min(.25,rotX+dy*.003));velY=dx*.001;down.lastX=e.clientX;down.lastY=e.clientY; if(down.leaf&&Math.abs(dx)+Math.abs(dy)>1){activeLeaf=down.leaf;activeLeaf.userData.touched=performance.now();}}});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const elapsed=performance.now()-down.time;const wasDrag=dragging;const hit=down.leaf;down=null;if(wasDrag){showMood('Look at me from every side!');return}const now=performance.now();if(hit){if(elapsed>260){hit.userData.touched=now;showMood('Hehe… that tickles!');happyUntil=now+1300;playTone(620,.08)}else{tapReaction(now)} }else{tapReaction(now)}});
+canvas.addEventListener('pointercancel',()=>{down=null});
+function tapReaction(now){if(now-lastTap<650)tapCount++;else tapCount=1;lastTap=now;if(tapCount>=3){sadUntil=now+2600;happyUntil=0;showMood('Ouch… be gentle with me');playTone(220,.18);tapCount=0}else{showMood('Hi there!');happyUntil=now+800;playTone(520,.07)}}
+
+// responsive composition
+function resize(){const w=sceneRoot.clientWidth,h=sceneRoot.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<600?9.8:8.6;camera.position.y=w<600?2.15:2.0;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(sceneRoot);resize();
+const clock=new THREE.Clock();let blinkAt=performance.now()+2200,blink=0,wateringPulse=0;
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),now=performance.now();oliver.rotation.y+=(rotY-oliver.rotation.y)*.12;oliver.rotation.x+=(rotX-oliver.rotation.x)*.12;rotY+=velY;velY*=.94;
+ // Plant life: tiny breathing motion and individually swaying leaves.
+ const sad=now<sadUntil, happy=now<happyUntil||watering;
+ oliver.position.y=-.15+Math.sin(t*1.2)*.025+(happy?Math.sin(t*9)*.018:0);
+ canopy.rotation.z=Math.sin(t*.48)*.018+(sad?-.055:0);canopy.rotation.x=Math.sin(t*.38)*.018+(sad?.05:0);
+ leaves.forEach((p,i)=>{const target=p.userData.baseZ+Math.sin(t*.8+p.userData.phase)*.025+(p.userData.touched&&now-p.userData.touched<900?Math.sin((now-p.userData.touched)/900*Math.PI)*.17:0)+(sad?Math.sign(p.userData.baseZ||1)*.07:0)+(happy?Math.sin(t*7+i)*.012:0);p.rotation.z+=(target-p.rotation.z)*.09});
+ face.scale.y=sad?.82:happy?1.08:1;face.scale.x=sad?.96:1;
+ // brief blinks, eye moisture when Oliver feels hurt
+ if(now>blinkAt){blink=.0;blinkAt=now+2200+Math.random()*2800}
+ const blinkFactor=now>blinkAt-150?Math.max(.12,Math.abs(now-(blinkAt-75))/75):1;
+ eyes.forEach(o=>{o.eye.scale.y=blinkFactor*(sad?.82:1)});
+ // water stream arcs towards the soil and sparkles
+ drops.forEach(d=>{d.life+=16;const q=Math.max(0,(d.life-d.delay)/650);d.mesh.position.y=.35-q*1.45;d.mesh.position.x=1.7-q*.9;d.mesh.position.z=.6+q*.18;d.mesh.scale.setScalar(Math.max(.05,1-q));if(d.life>d.delay+700){scene.remove(d.mesh);d.dead=true}});for(let i=drops.length-1;i>=0;i--)if(drops[i].dead)drops.splice(i,1);
+ jug.rotation.z=Math.sin(t*.7)*.025;
+ renderer.render(scene,camera)}
+animate();
 </script>
 </body>
 </html>
